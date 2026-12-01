@@ -18,6 +18,7 @@ put `# ` in front of that line and run `scripts/promote.sh "..."` to switch just
 - Made each service a clean text card with its price, details and button, cheapest first and readable on phones. [services]
 - Renamed the second group of services from "Weekly Companion" to "Companionship at Home". [services]
 - Turned the Services FAQ into a tidy list you tap to open. [faq]
+- Emmaus EngAGE and Emmaus At Home now open the same way: the store's name and one line about it, then the products. [store-head]
 - Store pages show three products per row on computers, so a whole collection fits with much less scrolling, and a category with just one or two products sits centred. [store-grid]
 - Category pages now say which category you're in ("All / Activity Kit" instead of just "All /"), with category names capitalised. [store-categories]
 - Product photos stay put when the mouse passes over them instead of swapping to a different picture. [store-hover]

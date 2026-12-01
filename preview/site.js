@@ -1,12 +1,12 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, headings, footer, titles, alt-text, focus
+ * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-window.EMM_BUILD = "209806c954";
+window.EMM_BUILD = "8fca8bb4fc";
 window.EMM_STOP = false;
-window.EMM_FEATURES = ["base", "nav", "nav-home", "header", "links", "home-hero", "home-paths", "home-story", "shop-cards", "services", "faq", "store-grid", "store-categories", "store-hover", "about-intro", "product-page", "blog-grid", "contact-layout", "form-sections", "compact-forms", "waves", "headings", "footer", "titles", "alt-text", "focus"];
+window.EMM_FEATURES = ["base", "nav", "nav-home", "header", "links", "home-hero", "home-paths", "home-story", "shop-cards", "services", "faq", "store-head", "store-grid", "store-categories", "store-hover", "about-intro", "product-page", "blog-grid", "contact-layout", "form-sections", "compact-forms", "waves", "headings", "footer", "titles", "alt-text", "focus"];
 
 /* ===== feature: base ===== */
 if (!window.EMM_STOP) try { (function () {
@@ -310,6 +310,33 @@ EMM.ready(function () {
   ]));
 });
 })(); } catch (e) { console.warn("[emmaus] feature 'faq' failed", e); }
+
+/* ===== feature: store-head ===== */
+if (!window.EMM_STOP) try { (function () {
+// Same heading on both store pages (and their category pages): name + one line, above the products.
+EMM.ready(function () {
+  var stores = {
+    "collection-6ad51226786ca512845c2d1e": { // Emmaus EngAGE
+      title: function () { return "Emmaus EngAGE"; },
+      sub: function () { return "Meaningful engagement for Assisted Living and Memory Care."; }
+    },
+    "collection-6b01e5e537440f14da8d2ba2": { // Emmaus At Home: her own title and line
+      title: function () { return EMM.text(document.querySelector(".fe-block-999fad2236a4fbddf240")) || "Emmaus At Home"; },
+      sub: function () { return EMM.text(document.querySelector(".fe-block-b4da9ee79f62e9e88759")) || "Gentle activities and resources for your loved one at home."; }
+    }
+  };
+  var key = Object.keys(stores).filter(function (k) { return document.body.classList.contains(k); })[0];
+  if (!key || !document.body.classList.contains("view-list")) return;
+  var list = document.querySelector(".product-list-section .product-list");
+  if (!list || document.querySelector(".emm-store-head")) return;
+  var s = stores[key];
+  list.parentNode.insertBefore(EMM.h("header", { class: "emm-store-head" }, [
+    EMM.h("h1", { class: "emm-store-head__title", text: s.title() }),
+    EMM.h("p", { class: "emm-store-head__sub", text: s.sub() })
+  ]), list);
+  document.documentElement.classList.add("emm-store-head");
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'store-head' failed", e); }
 
 /* ===== feature: about-intro ===== */
 if (!window.EMM_STOP) try { (function () {
