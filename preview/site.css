@@ -1,10 +1,10 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, header, links, home-paths, shop-cards, services, faq, store-grid, product-page, blog-grid, headings, footer, titles, alt-text, focus
+ * On:  base, nav, header, links, home-paths, shop-cards, services, faq, store-grid, product-page, blog-grid, contact-layout, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "79d622a8ff"; }
+:root { --emm-build: "9ab094bbf7"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -373,6 +373,35 @@ section[data-section-id="6b05ea3532316b388cfeca41"].emm-built .content-wrapper {
   height: 100% !important;
   object-fit: cover !important;
   position: static !important;
+}
+
+/* ===== feature: contact-layout ===== */
+/* Contact page: heading, intro and form stack with even spacing (the form was pinned to a lower grid row,
+   leaving a gap that grew on wider screens); the photo fills the height beside them. Phones: one column. */
+section[data-section-id="6ad51228786ca512845c2de6"] .fluid-engine {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: auto auto 1fr !important;
+  column-gap: clamp(32px, 6vw, 96px) !important;
+  row-gap: 24px !important;
+  box-sizing: border-box;
+  max-width: 1400px;
+  margin: 0 auto !important;
+  padding: 0 4vw !important;
+}
+section[data-section-id="6ad51228786ca512845c2de6"] .fluid-engine > .fe-block-c97819f91ebb88009d4d { grid-area: 1 / 1 / 2 / 2 !important; }
+section[data-section-id="6ad51228786ca512845c2de6"] .fluid-engine > .fe-block-dc0e97a32acec5381bb3 { grid-area: 2 / 1 / 3 / 2 !important; }
+section[data-section-id="6ad51228786ca512845c2de6"] .fluid-engine > .fe-block-e63e5c948b877c49d5da { grid-area: 3 / 1 / 4 / 2 !important; align-self: start; margin-top: 8px; }
+section[data-section-id="6ad51228786ca512845c2de6"] .fluid-engine > .fe-block-1223841aa88d991523f0 { grid-area: 1 / 2 / 4 / 3 !important; min-height: 420px; }
+@media (max-width: 767px) {
+  section[data-section-id="6ad51228786ca512845c2de6"] .fluid-engine {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+  }
+  section[data-section-id="6ad51228786ca512845c2de6"] .fluid-engine > .fe-block-1223841aa88d991523f0 {
+    grid-area: 4 / 1 / 5 / 2 !important;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
 }
 
 /* ===== feature: headings ===== */

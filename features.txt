@@ -13,6 +13,7 @@ faq
 store-grid
 product-page
 blog-grid
+contact-layout
 headings
 footer
 titles
