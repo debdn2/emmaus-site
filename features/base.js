@@ -18,8 +18,14 @@ EMM.block = function (root, id) {
   return root ? root.querySelector(".fe-block-" + id) : null;
 };
 
+// Visible text of a block. Squarespace puts <style> tags inside blocks, so drop those first.
 EMM.text = function (el) {
-  return el ? el.textContent.replace(/\s+/g, " ").trim() : "";
+  if (!el) return "";
+  var c = el.cloneNode(true);
+  Array.prototype.forEach.call(c.querySelectorAll("style, script, noscript, svg"), function (x) {
+    x.parentNode.removeChild(x);
+  });
+  return c.textContent.replace(/\s+/g, " ").trim();
 };
 
 // Inner HTML of a Squarespace text block, without its editor wrappers.
