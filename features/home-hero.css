@@ -5,6 +5,8 @@ section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine {
   grid-template-rows: auto auto auto !important;
   align-content: center !important;
   row-gap: 0 !important;
+  min-height: clamp(460px, 72vh, 780px) !important;
+  padding-top: 72px !important; /* clear the menu bar that sits over the photo */
 }
 section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-yui_3_17_2_1_1794951086575_4847 { grid-area: 1 / 2 / 4 / 3 !important; z-index: 0 !important; }
 section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-f8cafecdae463f7afbb8 {

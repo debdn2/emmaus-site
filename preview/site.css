@@ -4,7 +4,7 @@
  * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "8fca8bb4fc"; }
+:root { --emm-build: "f57b26064e"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -161,6 +161,8 @@ section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine {
   grid-template-rows: auto auto auto !important;
   align-content: center !important;
   row-gap: 0 !important;
+  min-height: clamp(460px, 72vh, 780px) !important;
+  padding-top: 72px !important; /* clear the menu bar that sits over the photo */
 }
 section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-yui_3_17_2_1_1794951086575_4847 { grid-area: 1 / 2 / 4 / 3 !important; z-index: 0 !important; }
 section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-f8cafecdae463f7afbb8 {
@@ -433,17 +435,22 @@ html.emm-store-head section[data-section-id="6b01e5e537440f14da8d2be4"] { displa
     row-gap: 56px !important;
   }
 }
+/* Squarespace sizes the store's content box to its contents; with a flexible grid that collapses to one
+   column, so make it use the full width. */
+.collection-type-products.view-list .product-list-section .content-wrapper,
+.collection-type-products.view-list .product-list-section .content-wrapper > .content { width: 100% !important; box-sizing: border-box; }
 
 /* ===== feature: store-categories ===== */
 /* Store categories: on a category page Squarespace hides the category's own name on computers, leaving
-   just "All /". Show it after the slash ("All / Activity Kit"), and capitalise category names everywhere. */
+   just "All /". Show it after the slash ("All / Activity Kit"), only where there is a breadcrumb, and
+   capitalise category names everywhere. */
 .collection-type-products .product-list-header {
   display: flex;
   justify-content: center;
   align-items: baseline;
   gap: 0.4em;
 }
-.collection-type-products .product-list-header .nested-category-title {
+.collection-type-products .product-list-header:has(.nested-category-breadcrumb-link) .nested-category-title {
   display: inline-block !important;
   margin: 0 !important;
   font: inherit !important;

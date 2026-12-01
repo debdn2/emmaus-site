@@ -9,3 +9,7 @@
     row-gap: 56px !important;
   }
 }
+/* Squarespace sizes the store's content box to its contents; with a flexible grid that collapses to one
+   column, so make it use the full width. */
+.collection-type-products.view-list .product-list-section .content-wrapper,
+.collection-type-products.view-list .product-list-section .content-wrapper > .content { width: 100% !important; box-sizing: border-box; }

@@ -1,12 +1,13 @@
 /* Store categories: on a category page Squarespace hides the category's own name on computers, leaving
-   just "All /". Show it after the slash ("All / Activity Kit"), and capitalise category names everywhere. */
+   just "All /". Show it after the slash ("All / Activity Kit"), only where there is a breadcrumb, and
+   capitalise category names everywhere. */
 .collection-type-products .product-list-header {
   display: flex;
   justify-content: center;
   align-items: baseline;
   gap: 0.4em;
 }
-.collection-type-products .product-list-header .nested-category-title {
+.collection-type-products .product-list-header:has(.nested-category-breadcrumb-link) .nested-category-title {
   display: inline-block !important;
   margin: 0 !important;
   font: inherit !important;
