@@ -12,6 +12,7 @@ services
 faq
 store-grid
 product-page
+blog-grid
 headings
 footer
 titles

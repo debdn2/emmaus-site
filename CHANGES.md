@@ -16,6 +16,7 @@ put `# ` in front of that line and run `scripts/promote.sh "..."` to switch just
 - Renamed the second group of services from "Weekly Companion" to "Companionship at Home". [services]
 - Turned the Services FAQ into a tidy list you tap to open. [faq]
 - Store pages show three products per row on computers, so a whole collection fits with much less scrolling. [store-grid]
+- Resources page: every post photo is now the same size, so posts line up neatly side by side. [blog-grid]
 - On product pages, the price and Add To Cart now sit right under the title instead of below the long description. [product-page]
 - Fixed the big gap in "Questions? Let's talk." on the Contact page. [headings]
 - Removed "Made with Squarespace" and the icons that linked to Squarespace's own social accounts, and added simple links to every part of the site in the footer. [footer]

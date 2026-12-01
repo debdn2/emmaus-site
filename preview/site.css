@@ -1,10 +1,10 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, header, links, home-paths, shop-cards, services, faq, store-grid, product-page, headings, footer, titles, alt-text, focus
+ * On:  base, nav, header, links, home-paths, shop-cards, services, faq, store-grid, product-page, blog-grid, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "69d2ed6318"; }
+:root { --emm-build: "79d622a8ff"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -338,6 +338,42 @@ section[data-section-id="6b05ea3532316b388cfeca41"].emm-built .content-wrapper {
 /* Product pages: price and Add To Cart sit right under the title; the long description follows. */
 .view-item.collection-type-products .product-meta > .product-description { order: 10; }
 .view-item.collection-type-products .product-meta > .product-add-to-cart { margin-bottom: 28px; }
+
+/* ===== feature: blog-grid ===== */
+/* Resources (blog list): Squarespace's "masonry" layout stacks posts by each photo's own height, so the
+   two columns drift apart. Use an even grid instead: every photo the same 3:2 shape (cropped to fill),
+   so dates, titles and "Read More" line up across each row. Two columns on computers, one on phones. */
+.blog-masonry .blog-masonry-wrapper {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 5vw, 72px);
+  row-gap: clamp(48px, 6vw, 88px);
+  height: auto !important;
+}
+@media (max-width: 767px) {
+  .blog-masonry .blog-masonry-wrapper { grid-template-columns: minmax(0, 1fr); }
+}
+.blog-masonry .blog-masonry-wrapper > article.blog-item {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+.blog-masonry .blog-image-wrapper .image-wrapper {
+  display: block !important;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  height: auto !important;
+  padding: 0 !important;
+}
+.blog-masonry .blog-image-wrapper .image-wrapper img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  position: static !important;
+}
 
 /* ===== feature: headings ===== */
 /* Headings ignore stray typed spaces (e.g. the big gap in "Questions?        Let's talk."). */
