@@ -4,7 +4,7 @@
  * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "5dbdd3c0f7"; }
+:root { --emm-build: "d1f001115b"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -138,11 +138,12 @@
 
 /* ===== feature: nav-home ===== */
 /* "Home" in the menu, left of Shop (goes to the homepage, like the logo). Added by nav-home.js; the
-   desktop menu waits a moment for it so the items don't shift (shows anyway after 1.5 seconds). */
+   desktop menu fades in once it's there, so the items don't jump (shows anyway after 1.5 seconds). */
 .header-nav-list > .header-nav-item:has(> a[href="/"]),
 .header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/"]) { order: 0 !important; }
-.header-display-desktop .header-nav-list { animation: emm-hold 1.5s step-end both; }
-html.emm-nav-ready .header-display-desktop .header-nav-list { animation: none; }
+.header-display-desktop .header-nav-list { opacity: 0; animation: emm-nav-show 0.3s ease-out 1.5s forwards; }
+html.emm-nav-ready .header-display-desktop .header-nav-list { opacity: 1; animation: none; transition: opacity 0.3s ease-out; }
+@keyframes emm-nav-show { to { opacity: 1; } }
 
 /* ===== feature: header ===== */
 /* Slimmer header so every page starts higher (was about 136px tall on computers). */
@@ -610,6 +611,9 @@ section[data-section-id="6ad51228786ca512845c2de6"] .fluid-engine > .fe-block-12
   }
 }
 
+/* Room under the Send button before the footer. */
+section[data-section-id="6ad51228786ca512845c2de6"] .content-wrapper { padding-bottom: clamp(48px, 6vw, 88px) !important; }
+
 /* ===== feature: form-sections ===== */
 /* Form sections at the end of Services ("Not sure where to start?") and About ("Questions? Let's talk."):
    tighter section, smaller heading, heading and form top-aligned side by side; one column on phones. */
@@ -707,10 +711,10 @@ form.react-form-contents .form-submit-button {
 /* Gentle motion: each page breezes in as it opens; content further down eases up as it scrolls into view;
    photos show a soft shimmer while loading. Off for anyone whose device asks for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  /* Every page "breezes" in like the Resources page: each section's content drifts up softly,
-     one after another. (The menu bar stays put so it's usable at once.) */
-  @keyframes emm-breeze { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-  #page section.page-section > .content-wrapper { animation: emm-breeze 0.9s cubic-bezier(0.2, 0.65, 0.3, 1) both; }
+  /* Every page "breezes" in like the Resources page: each section's content fades in softly,
+     one after another (no movement). (The menu bar stays put so it's usable at once.) */
+  @keyframes emm-breeze { from { opacity: 0; } to { opacity: 1; } }
+  #page section.page-section > .content-wrapper { animation: emm-breeze 0.8s ease-out both; }
   #page section.page-section:nth-of-type(2) > .content-wrapper { animation-delay: 0.12s; }
   #page section.page-section:nth-of-type(3) > .content-wrapper { animation-delay: 0.24s; }
 
