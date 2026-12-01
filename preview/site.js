@@ -4,7 +4,7 @@
  * On:  base, nav, header, links, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, form-sections, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-window.EMM_BUILD = "059690a3a9";
+window.EMM_BUILD = "86a20b543a";
 window.EMM_STOP = false;
 window.EMM_FEATURES = ["base", "nav", "header", "links", "home-paths", "home-story", "shop-cards", "services", "faq", "store-grid", "store-categories", "store-hover", "product-page", "blog-grid", "contact-layout", "form-sections", "headings", "footer", "titles", "alt-text", "focus"];
 

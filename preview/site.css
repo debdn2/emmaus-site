@@ -4,7 +4,7 @@
  * On:  base, nav, header, links, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, form-sections, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "059690a3a9"; }
+:root { --emm-build: "86a20b543a"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -182,6 +182,7 @@ section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-yui_3_17_2_1_17923
 }
 section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-yui_3_17_2_1_1792355904408_8170 .sqs-block-button-element {
   display: inline-flex !important;
+  flex: 0 0 auto !important; /* the button is set to "stretch" in Squarespace */
   width: auto !important;
   padding-left: 2em !important;
   padding-right: 2em !important;
