@@ -1,0 +1,19 @@
+# Changes layered on emmausconnectionco.com, one per line, built in this order.
+# To switch one off: put "# " in front of its name, then run scripts/promote.sh "what changed".
+# To switch everything off at once: scripts/revert-all.sh
+# Each name has a matching features/<name>.css and/or features/<name>.js, and a line in CHANGES.md.
+base
+nav
+header
+links
+home-paths
+shop-cards
+services
+faq
+store-grid
+product-page
+headings
+footer
+titles
+alt-text
+focus

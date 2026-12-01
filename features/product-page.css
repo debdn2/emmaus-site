@@ -1,0 +1,3 @@
+/* Product pages: price and Add To Cart sit right under the title; the long description follows. */
+.view-item.collection-type-products .product-meta > .product-description { order: 10; }
+.view-item.collection-type-products .product-meta > .product-add-to-cart { margin-bottom: 28px; }

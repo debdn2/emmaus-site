@@ -1,0 +1,2 @@
+/* Headings ignore stray typed spaces (e.g. the big gap in "Questions?        Let's talk."). */
+.sqs-html-content h1, .sqs-html-content h2, .sqs-html-content h3, .sqs-html-content h4 { white-space: normal !important; }

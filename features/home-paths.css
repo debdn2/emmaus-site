@@ -1,0 +1,3 @@
+/* Homepage "two paths" section: hold the original grid until the cards are built. */
+section[data-section-id="6ad520781b1f274afeb5ffbe"] .fluid-engine { animation: emm-hold 2.5s step-end both; }
+section[data-section-id="6ad520781b1f274afeb5ffbe"].emm-built .content-wrapper { padding-top: clamp(48px, 7vw, 96px) !important; padding-bottom: clamp(48px, 7vw, 96px) !important; }

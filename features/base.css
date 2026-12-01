@@ -1,0 +1,93 @@
+/* Shared pieces for the other features. Keep "base" first in features.txt. */
+
+/* A rebuilt section hides its original grid until our version is in place.
+   If our script never runs, the original shows again after 2.5 seconds. */
+@keyframes emm-hold { from { visibility: hidden; } to { visibility: visible; } }
+.emm-replaced { display: none !important; }
+
+/* Whole-card links (homepage paths, Shop page) */
+.emm-cards {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 4vw;
+  box-sizing: border-box;
+}
+.emm-cards__heading {
+  font-family: var(--heading-font-font-family), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  line-height: 1.1;
+  text-align: center;
+  margin: 0 0 clamp(24px, 4vw, 48px);
+  white-space: normal;
+}
+.emm-cards__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+}
+@media (max-width: 767px) {
+  .emm-cards__grid { grid-template-columns: minmax(0, 1fr); }
+}
+.emm-card {
+  display: flex;
+  flex-direction: column;
+  background: #fbf9f4;
+  color: hsl(var(--black-hsl)) !important;
+  text-decoration: none !important;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 14px rgba(40, 45, 40, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.emm-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(40, 45, 40, 0.14);
+}
+.emm-card__media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: hsl(var(--lightAccent-hsl));
+}
+.emm-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.emm-card:hover .emm-card__media img { transform: scale(1.03); }
+.emm-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5em;
+  padding: 22px 26px 26px;
+}
+.emm-card__title {
+  font-family: var(--heading-font-font-family), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+  line-height: 1.2;
+  margin: 0;
+  color: inherit;
+}
+.emm-card__text {
+  font-family: var(--body-font-font-family), Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.emm-card__cta {
+  margin-top: auto;
+  padding-top: 0.6em;
+  font-family: var(--body-font-font-family), Georgia, serif;
+  font-weight: 700;
+  color: hsl(var(--darkAccent-hsl));
+}
+.emm-card:hover .emm-card__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}

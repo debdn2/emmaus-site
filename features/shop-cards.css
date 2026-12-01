@@ -1,0 +1,3 @@
+/* Shop page: hold the original grid until the cards are built. */
+section[data-section-id="6b01eaef3e952c2d3d146413"] .fluid-engine { animation: emm-hold 2.5s step-end both; }
+section[data-section-id="6b01eaef3e952c2d3d146413"].emm-built .content-wrapper { padding-top: clamp(40px, 6vw, 80px) !important; padding-bottom: clamp(48px, 7vw, 96px) !important; }

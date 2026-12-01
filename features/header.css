@@ -1,0 +1,7 @@
+/* Slimmer header so every page starts higher (was about 136px tall on computers). */
+@media (min-width: 768px) {
+  header#header .header-announcement-bar-wrapper {
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+  }
+}

@@ -1,0 +1,9 @@
+/* Store pages (activity kits, family resources): three products per row on computers instead of two
+   very large ones, so a collection fits in far less scrolling. */
+@media (min-width: 1024px) {
+  .collection-type-products.view-list .product-list-layout-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    column-gap: 32px !important;
+    row-gap: 56px !important;
+  }
+}

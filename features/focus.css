@@ -1,0 +1,5 @@
+/* A clear outline on whatever is selected when moving through the site with the keyboard. */
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid hsl(var(--accent-hsl)) !important;
+  outline-offset: 3px !important;
+}

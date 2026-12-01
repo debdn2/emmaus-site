@@ -1,0 +1,25 @@
+/* Footer: no "Made with Squarespace", no icons linking to Squarespace's own social accounts;
+   simple links to every part of the site instead. */
+section[data-section-id="6ad51228786ca512845c2e2b"] .fluid-engine { animation: emm-hold 2.5s step-end both; }
+section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .content-wrapper { padding-top: 56px !important; padding-bottom: 40px !important; }
+.fe-block-079fabfa9d42af1d6a38, .fe-block-de7d421d92dfd93a0d57 { display: none !important; }
+.emm-footer {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px 48px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 4vw;
+}
+.emm-footer__brand { font-family: var(--heading-font-font-family), Georgia, serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.1; }
+.emm-footer__nav { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: flex-end; }
+.emm-footer__nav a { color: inherit !important; text-decoration: none !important; font-family: var(--body-font-font-family), Georgia, serif; }
+.emm-footer__nav a:hover { text-decoration: underline !important; text-underline-offset: 4px; }
+.emm-footer__legal { grid-column: 1 / -1; margin: 8px 0 0; font-size: 0.875rem; opacity: 0.75; }
+@media (max-width: 767px) {
+  .emm-footer { grid-template-columns: minmax(0, 1fr); }
+  .emm-footer__nav { justify-content: flex-start; }
+}
