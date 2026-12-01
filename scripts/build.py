@@ -4,6 +4,7 @@
 A line in features.txt is a feature name. "# name" switches that feature off.
 Any other line starting with "#" is a comment.
 """
+import hashlib
 import pathlib
 import re
 import sys
@@ -36,6 +37,16 @@ def main():
     if missing:
         sys.exit(f"features.txt lists features with no files: {', '.join(missing)}")
 
+    # One build number shared by site.css and site.js, so a page can tell when a cached copy of one
+    # is out of step with the other (base.js then fetches both fresh).
+    digest = hashlib.sha1()
+    for name in on:
+        for ext in (".css", ".js"):
+            f = FEATURES / f"{name}{ext}"
+            if f.exists():
+                digest.update(f"{name}{ext}\n".encode() + f.read_bytes())
+    build = digest.hexdigest()[:10]
+
     head = (
         "/*\n"
         " * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.\n"
@@ -45,8 +56,10 @@ def main():
         " */\n"
     )
 
-    css = [head]
-    js = [head, f"window.EMM_FEATURES = {on!r};\n".replace("'", '"')]
+    css = [head, f':root {{ --emm-build: "{build}"; }}\n']
+    js = [head,
+          f'window.EMM_BUILD = "{build}";\nwindow.EMM_STOP = false;\n',
+          f"window.EMM_FEATURES = {on!r};\n".replace("'", '"')]
     for name in on:
         c, j = FEATURES / f"{name}.css", FEATURES / f"{name}.js"
         if c.exists():
@@ -54,13 +67,13 @@ def main():
         if j.exists():
             js.append(
                 f"\n/* ===== feature: {name} ===== */\n"
-                f"try {{ (function () {{\n{j.read_text().strip()}\n}})(); }}"
+                f"if (!window.EMM_STOP) try {{ (function () {{\n{j.read_text().strip()}\n}})(); }}"
                 f" catch (e) {{ console.warn(\"[emmaus] feature '{name}' failed\", e); }}\n"
             )
 
     (ROOT / "preview" / "site.css").write_text("".join(css))
     (ROOT / "preview" / "site.js").write_text("".join(js))
-    print(f"built preview/ with {len(on)} on: {', '.join(on)}" + (f" | off: {', '.join(off)}" if off else ""))
+    print(f"built preview/ (build {build}) with {len(on)} on: {', '.join(on)}" + (f" | off: {', '.join(off)}" if off else ""))
 
 
 if __name__ == "__main__":

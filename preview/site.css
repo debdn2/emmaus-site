@@ -4,6 +4,7 @@
  * On:  base, nav, header, links, home-paths, shop-cards, services, faq, store-grid, product-page, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
+:root { --emm-build: "69d2ed6318"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */

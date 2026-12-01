@@ -1,13 +1,48 @@
 // Shared helpers for the other features. Keep "base" first in features.txt.
 var EMM = (window.EMM = window.EMM || {});
 
-// Run fn once the page is parsed; an error in one feature never stops the others.
+// Browsers cache site.css and site.js separately (up to 10 minutes), so right after a promote a
+// visitor can hold a new copy of one and an old copy of the other. Both carry the same build number;
+// if the stylesheet's doesn't match this script's, fetch both fresh and stop this copy.
+(function () {
+  if ((window.EMMAUS_CHANNEL || "live") !== "live" || window.EMM_REFETCHED) return;
+  var cssBuild = getComputedStyle(document.documentElement).getPropertyValue("--emm-build").replace(/["'\s]/g, "");
+  if (cssBuild === window.EMM_BUILD) return;
+  var BASE = "https://debdn2.github.io/emmaus-site/live/";
+  var v = Date.now();
+  window.EMM_REFETCHED = true;
+  window.EMM_STOP = true;
+  var link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = BASE + "site.css?v=" + v;
+  window.EMM_CSS_READY = new Promise(function (done) {
+    link.onload = function () {
+      Array.prototype.forEach.call(document.querySelectorAll('link[href="' + BASE + 'site.css"]'), function (old) {
+        old.parentNode.removeChild(old);
+      });
+      done();
+    };
+    link.onerror = done;
+    setTimeout(done, 4000);
+  });
+  document.head.appendChild(link);
+  var js = document.createElement("script");
+  js.src = BASE + "site.js?v=" + v;
+  document.head.appendChild(js);
+  console.info("[emmaus] cached files were out of step; fetched fresh copies");
+})();
+
+// Run fn once the page is parsed (and the stylesheet is current); an error in one feature never stops the others.
 EMM.ready = function (fn) {
   var run = function () {
     try { fn(); } catch (e) { console.warn("[emmaus] feature step failed", e); }
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
-  else run();
+  var go = function () {
+    if (window.EMM_CSS_READY) window.EMM_CSS_READY.then(run);
+    else run();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
+  else go();
 };
 
 EMM.section = function (id) {

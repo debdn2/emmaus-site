@@ -4,20 +4,57 @@
  * On:  base, nav, header, links, home-paths, shop-cards, services, faq, store-grid, product-page, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
+window.EMM_BUILD = "69d2ed6318";
+window.EMM_STOP = false;
 window.EMM_FEATURES = ["base", "nav", "header", "links", "home-paths", "shop-cards", "services", "faq", "store-grid", "product-page", "headings", "footer", "titles", "alt-text", "focus"];
 
 /* ===== feature: base ===== */
-try { (function () {
+if (!window.EMM_STOP) try { (function () {
 // Shared helpers for the other features. Keep "base" first in features.txt.
 var EMM = (window.EMM = window.EMM || {});
 
-// Run fn once the page is parsed; an error in one feature never stops the others.
+// Browsers cache site.css and site.js separately (up to 10 minutes), so right after a promote a
+// visitor can hold a new copy of one and an old copy of the other. Both carry the same build number;
+// if the stylesheet's doesn't match this script's, fetch both fresh and stop this copy.
+(function () {
+  if ((window.EMMAUS_CHANNEL || "live") !== "live" || window.EMM_REFETCHED) return;
+  var cssBuild = getComputedStyle(document.documentElement).getPropertyValue("--emm-build").replace(/["'\s]/g, "");
+  if (cssBuild === window.EMM_BUILD) return;
+  var BASE = "https://debdn2.github.io/emmaus-site/live/";
+  var v = Date.now();
+  window.EMM_REFETCHED = true;
+  window.EMM_STOP = true;
+  var link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = BASE + "site.css?v=" + v;
+  window.EMM_CSS_READY = new Promise(function (done) {
+    link.onload = function () {
+      Array.prototype.forEach.call(document.querySelectorAll('link[href="' + BASE + 'site.css"]'), function (old) {
+        old.parentNode.removeChild(old);
+      });
+      done();
+    };
+    link.onerror = done;
+    setTimeout(done, 4000);
+  });
+  document.head.appendChild(link);
+  var js = document.createElement("script");
+  js.src = BASE + "site.js?v=" + v;
+  document.head.appendChild(js);
+  console.info("[emmaus] cached files were out of step; fetched fresh copies");
+})();
+
+// Run fn once the page is parsed (and the stylesheet is current); an error in one feature never stops the others.
 EMM.ready = function (fn) {
   var run = function () {
     try { fn(); } catch (e) { console.warn("[emmaus] feature step failed", e); }
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
-  else run();
+  var go = function () {
+    if (window.EMM_CSS_READY) window.EMM_CSS_READY.then(run);
+    else run();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
+  else go();
 };
 
 EMM.section = function (id) {
@@ -115,7 +152,7 @@ EMM.cards = function (section, heading, cards) {
 })(); } catch (e) { console.warn("[emmaus] feature 'base' failed", e); }
 
 /* ===== feature: links ===== */
-try { (function () {
+if (!window.EMM_STOP) try { (function () {
 // Broken links: the About page's "Browse The Kits" button (and anything else) pointed to /shop,
 // which does not exist. Send the kits button to the kits, and any other /shop link to the Shop page.
 EMM.ready(function () {
@@ -128,7 +165,7 @@ EMM.ready(function () {
 })(); } catch (e) { console.warn("[emmaus] feature 'links' failed", e); }
 
 /* ===== feature: home-paths ===== */
-try { (function () {
+if (!window.EMM_STOP) try { (function () {
 // Homepage "two paths. one purpose.": two whole-card links (photo, title, text, "Shop ..." link)
 // in place of tall photos whose titles and text were not clickable and whose links were broken.
 // Text comes from her blocks, so edits she makes in Squarespace still show up.
@@ -148,7 +185,7 @@ EMM.ready(function () {
 })(); } catch (e) { console.warn("[emmaus] feature 'home-paths' failed", e); }
 
 /* ===== feature: shop-cards ===== */
-try { (function () {
+if (!window.EMM_STOP) try { (function () {
 // Shop page: the same whole-card links as the homepage, with a line saying what each collection is.
 // (The descriptions are her own words from the homepage.)
 EMM.ready(function () {
@@ -167,7 +204,7 @@ EMM.ready(function () {
 })(); } catch (e) { console.warn("[emmaus] feature 'shop-cards' failed", e); }
 
 /* ===== feature: services ===== */
-try { (function () {
+if (!window.EMM_STOP) try { (function () {
 // Services page: rebuild the banner picture as real text (same words), and give the second group
 // of services its proper name ("Weekly Companion" was the name of one of its services).
 EMM.ready(function () {
@@ -198,7 +235,7 @@ EMM.ready(function () {
 })(); } catch (e) { console.warn("[emmaus] feature 'services' failed", e); }
 
 /* ===== feature: faq ===== */
-try { (function () {
+if (!window.EMM_STOP) try { (function () {
 // Services FAQ: rebuild as <details> items (question -> answer). Text comes from her blocks.
 EMM.ready(function () {
   var s = EMM.section("6b05ea3532316b388cfeca41");
@@ -233,7 +270,7 @@ EMM.ready(function () {
 })(); } catch (e) { console.warn("[emmaus] feature 'faq' failed", e); }
 
 /* ===== feature: footer ===== */
-try { (function () {
+if (!window.EMM_STOP) try { (function () {
 EMM.ready(function () {
   var s = EMM.section("6ad51228786ca512845c2e2b");
   if (!s) return;
@@ -256,7 +293,7 @@ EMM.ready(function () {
 })(); } catch (e) { console.warn("[emmaus] feature 'footer' failed", e); }
 
 /* ===== feature: titles ===== */
-try { (function () {
+if (!window.EMM_STOP) try { (function () {
 // Browser-tab titles: two pages were both called "Store 2", one "Services2",
 // and one blog post showed a literal "<br/>". (Fixing the page names in Squarespace too is better for Google.)
 EMM.ready(function () {
@@ -268,7 +305,7 @@ EMM.ready(function () {
 })(); } catch (e) { console.warn("[emmaus] feature 'titles' failed", e); }
 
 /* ===== feature: alt-text ===== */
-try { (function () {
+if (!window.EMM_STOP) try { (function () {
 // Image descriptions for screen readers: product and blog photos without one get their product or post name.
 EMM.ready(function () {
   var label = function (items, titleSel) {
