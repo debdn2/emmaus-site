@@ -24,6 +24,7 @@ contact-layout
 form-sections
 compact-forms
 waves
+motion
 headings
 footer
 titles

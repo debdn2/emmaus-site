@@ -1,10 +1,10 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, headings, footer, titles, alt-text, focus
+ * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "1347a99922"; }
+:root { --emm-build: "2e4b823a02"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -700,6 +700,33 @@ form.react-form-contents .form-submit-button {
    and a little matching space at the top of the section after it. */
 .emm-wave-host { padding-bottom: clamp(14px, 2.2vw, 34px) !important; }
 .emm-wave-next { padding-top: clamp(10px, 1.6vw, 24px) !important; }
+
+/* ===== feature: motion ===== */
+/* Gentle motion: each page fades in as it opens; content further down eases up as it scrolls into view;
+   photos show a soft shimmer while loading. Off for anyone whose device asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes emm-page-in { from { opacity: 0; } to { opacity: 1; } }
+  #page { animation: emm-page-in 0.45s ease-out both; }
+
+  .emm-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition-delay: var(--emm-delay, 0s);
+  }
+  .emm-reveal.emm-in { opacity: 1; transform: none; }
+
+  @keyframes emm-shimmer { from { background-position: -600px 0; } to { background-position: 600px 0; } }
+  .product-list-item:not(.is-loaded) .product-list-image-wrapper,
+  .emm-card__media:not(.emm-loaded),
+  .emm-about__photo:not(.emm-loaded) {
+    background-color: hsl(var(--lightAccent-hsl));
+    background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0) 100%);
+    background-size: 1200px 100%;
+    background-repeat: no-repeat;
+    animation: emm-shimmer 1.4s linear infinite;
+  }
+}
 
 /* ===== feature: headings ===== */
 /* Headings ignore stray typed spaces (e.g. the big gap in "Questions?        Let's talk."). */
