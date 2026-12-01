@@ -4,7 +4,7 @@
  * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-window.EMM_BUILD = "db31827b9e";
+window.EMM_BUILD = "bcea545c5f";
 window.EMM_STOP = false;
 window.EMM_FEATURES = ["base", "nav", "nav-home", "header", "links", "home-hero", "home-paths", "home-story", "shop-cards", "services", "faq", "store-head", "store-grid", "store-categories", "store-hover", "about-intro", "product-page", "blog-grid", "contact-layout", "form-sections", "compact-forms", "waves", "headings", "footer", "titles", "alt-text", "focus"];
 
@@ -334,6 +334,13 @@ EMM.ready(function () {
     EMM.h("h1", { class: "emm-store-head__title", text: s.title() }),
     EMM.h("p", { class: "emm-store-head__sub", text: s.sub() })
   ]), list);
+  // Keep the space under the menu bar equal to the menu bar's real height (it differs on phones).
+  var header = document.querySelector("header#header, header");
+  var setH = function () {
+    if (header) document.documentElement.style.setProperty("--emm-header-h", header.offsetHeight + "px");
+  };
+  setH();
+  window.addEventListener("resize", setH);
   document.documentElement.classList.add("emm-store-head");
 });
 })(); } catch (e) { console.warn("[emmaus] feature 'store-head' failed", e); }

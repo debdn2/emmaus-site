@@ -11,3 +11,18 @@ html.emm-store-head section[data-section-id="6b01e5e537440f14da8d2be4"] { displa
   line-height: 1.1;
 }
 .emm-store-head__sub { margin: 0.5em 0 0; font-family: var(--body-font-font-family), Georgia, serif; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.5; }
+
+/* At Home's old title section held the space under the menu bar; with it gone, give the store that space. */
+html.emm-store-head .collection-6b01e5e537440f14da8d2ba2 section.product-list-section {
+  padding-top: calc(var(--emm-header-h, 110px) + 16px) !important;
+}
+/* Squarespace repeats the store's name above the products on phones; the heading above already says it. */
+.collection-type-products .product-list-header:not(:has(.nested-category-breadcrumb-link)) .nested-category-title { display: none !important; }
+/* Same product cards in both stores: no quick "Add To Cart" under each product (At Home had them,
+   EngAGE didn't); people add to cart from the product page. */
+.collection-type-products.view-list .product-list-item-add-to-cart { display: none !important; }
+/* Product names a readable size in the two-across phone grid. */
+@media (max-width: 767px) {
+  .collection-type-products.view-list .product-list-item-title { font-size: 1.1rem !important; line-height: 1.25 !important; }
+  .collection-type-products.view-list .product-list-item-price { font-size: 0.95rem !important; }
+}

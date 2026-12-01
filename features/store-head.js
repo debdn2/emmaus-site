@@ -19,5 +19,12 @@ EMM.ready(function () {
     EMM.h("h1", { class: "emm-store-head__title", text: s.title() }),
     EMM.h("p", { class: "emm-store-head__sub", text: s.sub() })
   ]), list);
+  // Keep the space under the menu bar equal to the menu bar's real height (it differs on phones).
+  var header = document.querySelector("header#header, header");
+  var setH = function () {
+    if (header) document.documentElement.style.setProperty("--emm-header-h", header.offsetHeight + "px");
+  };
+  setH();
+  window.addEventListener("resize", setH);
   document.documentElement.classList.add("emm-store-head");
 });
