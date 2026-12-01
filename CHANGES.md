@@ -31,7 +31,7 @@ put `# ` in front of that line and run `scripts/promote.sh "..."` to switch just
 - Every page now drifts in gently as it opens, like the Resources page, content eases in as you scroll, and photos show a soft placeholder while they load (switched off for anyone whose device asks for less motion). [motion]
 - Added gentle wavy breaks between sections on every page, like the one on the About page. [waves]
 - Fixed the big gap in "Questions? Let's talk." on the Contact page. [headings]
-- Gave every page a proper footer: dark green with the name and tagline, three columns of links (Shop, Support, Learn), and a copyright line with "Back to top" (this also removed "Made with Squarespace" and the icons that linked to Squarespace's own social accounts).; on phones it's compact, with the links in a couple of lines. [footer]
+- Replaced the footer with a slim, finished one on every page: the name with every link beside it, then a small copyright line with "Back to top" (this also removed "Made with Squarespace" and the icons that linked to Squarespace's own social accounts). [footer]
 - Fixed the page names shown in browser tabs ("Store 2", "Services2", and a stray "<br/>" in one blog post title). [titles]
 - Added image descriptions to product and blog photos for people using screen readers. [alt-text]
 - Added a clear outline around whatever is selected for people who move through the site with a keyboard. [focus]

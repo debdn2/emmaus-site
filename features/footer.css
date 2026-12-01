@@ -1,5 +1,5 @@
-/* Footer: a finished, formal footer on every page — dark green with a terracotta rule, the name and
-   tagline, three columns of links, and a bottom line with the copyright and "Back to top".
+/* Footer: a slim, finished footer on every page — dark green with a terracotta rule; the name with every
+   link beside it, then a small line with the copyright and "Back to top".
    Removes "Made with Squarespace" and the icons that linked to Squarespace's own social accounts. */
 section[data-section-id="6ad51228786ca512845c2e2b"] .fluid-engine { animation: emm-hold 2.5s step-end both; }
 .fe-block-079fabfa9d42af1d6a38, .fe-block-de7d421d92dfd93a0d57 { display: none !important; }
@@ -13,8 +13,8 @@ section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .section-border,
 section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .section-background { display: none !important; }
 section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .content-wrapper {
   min-height: 0 !important;
-  padding-top: clamp(48px, 6vw, 72px) !important;
-  padding-bottom: 28px !important;
+  padding-top: 26px !important;
+  padding-bottom: 16px !important;
 }
 
 .emm-footer {
@@ -27,63 +27,34 @@ section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .content-wrapper {
   font-family: var(--body-font-font-family), Georgia, serif;
 }
 .emm-footer p { color: inherit !important; }
-.emm-footer__top {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
-  gap: 40px clamp(24px, 4vw, 56px);
-}
+.emm-footer__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 26px; }
+.emm-footer__brand { margin-right: auto; }
 .emm-footer__name {
-  margin: 0 0 0.6em;
+  margin: 0;
   font-family: var(--heading-font-font-family), Georgia, serif;
-  font-size: clamp(1.5rem, 2vw, 1.9rem);
-  line-height: 1.15;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  white-space: nowrap;
 }
-@media (min-width: 900px) { .emm-footer__name { white-space: nowrap; } }
-.emm-footer__tagline { margin: 0; max-width: 34ch; font-size: 0.98rem; line-height: 1.6; opacity: 0.85; }
-.emm-footer__heading {
-  margin: 0 0 14px;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
-.emm-footer__list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.emm-footer__list li { margin: 0; padding: 0; }
+.emm-footer__tagline, .emm-footer__heading { display: none; }
+.emm-footer__col, .emm-footer__list { display: contents; }
+.emm-footer__list li { display: block; margin: 0; padding: 0; font-size: 0.95rem; }
 .emm-footer a { color: inherit !important; text-decoration: none !important; }
 .emm-footer a:hover { text-decoration: underline !important; text-underline-offset: 4px; }
 .emm-footer__bottom {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px 24px;
-  margin-top: clamp(40px, 5vw, 56px);
-  padding-top: 20px;
-  border-top: 1px solid hsla(var(--white-hsl), 0.25);
-  font-size: 0.875rem;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid hsla(var(--white-hsl), 0.22);
+  font-size: 0.8rem;
   opacity: 0.85;
 }
 .emm-footer__legal { margin: 0; }
-@media (max-width: 899px) {
-  .emm-footer__top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .emm-footer__brand { grid-column: 1 / -1; }
-}
-@media (max-width: 520px) {
-  .emm-footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-/* Phones: a compact footer. Name and tagline, then every link flowing in a couple of lines
-   (no column headings), then copyright and "Back to top" on one line. */
 @media (max-width: 767px) {
-  section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .content-wrapper {
-    padding-top: 32px !important;
-    padding-bottom: 16px !important;
-  }
-  .emm-footer__top { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-  .emm-footer__brand { flex: 0 0 100%; margin-bottom: 12px; }
-  .emm-footer__name { margin-bottom: 0.3em; font-size: 1.4rem; white-space: normal; }
-  .emm-footer__tagline { font-size: 0.9rem; line-height: 1.5; }
-  .emm-footer__col, .emm-footer__list { display: contents; }
-  .emm-footer__heading { display: none; }
-  .emm-footer__list li { display: block; font-size: 0.95rem; }
-  .emm-footer__bottom { flex-wrap: nowrap; margin-top: 18px; padding-top: 12px; font-size: 0.78rem; }
+  .emm-footer__top { gap: 6px 18px; }
+  .emm-footer__brand { flex: 0 0 100%; margin: 0 0 6px; }
+  .emm-footer__name { white-space: normal; }
+  .emm-footer__bottom { font-size: 0.76rem; }
 }
