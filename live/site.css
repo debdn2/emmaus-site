@@ -1,10 +1,10 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, header, links, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, form-sections, headings, footer, titles, alt-text, focus
+ * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "86a20b543a"; }
+:root { --emm-build: "1347a99922"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -136,6 +136,14 @@
 /* The phone menu's list is a plain block; make it a column so the order above applies. */
 .header-menu-nav-wrapper { display: flex; flex-direction: column; }
 
+/* ===== feature: nav-home ===== */
+/* "Home" in the menu, left of Shop (goes to the homepage, like the logo). Added by nav-home.js; the
+   desktop menu waits a moment for it so the items don't shift (shows anyway after 1.5 seconds). */
+.header-nav-list > .header-nav-item:has(> a[href="/"]),
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/"]) { order: 0 !important; }
+.header-display-desktop .header-nav-list { animation: emm-hold 1.5s step-end both; }
+html.emm-nav-ready .header-display-desktop .header-nav-list { animation: none; }
+
 /* ===== feature: header ===== */
 /* Slimmer header so every page starts higher (was about 136px tall on computers). */
 @media (min-width: 768px) {
@@ -144,6 +152,46 @@
     padding-bottom: 14px !important;
   }
 }
+
+/* ===== feature: home-hero ===== */
+/* Homepage hero: the dark box hugs the words and "Explore Resources" sits right under the line of text,
+   instead of a tall box with the button far below. Same photo, words and button. */
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine {
+  grid-template-columns: minmax(16px, 1fr) minmax(0, 860px) minmax(16px, 1fr) !important;
+  grid-template-rows: auto auto auto !important;
+  align-content: center !important;
+  row-gap: 0 !important;
+  min-height: clamp(460px, 72vh, 780px) !important;
+  padding-top: 72px !important; /* clear the menu bar that sits over the photo */
+}
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-yui_3_17_2_1_1794951086575_4847 { grid-area: 1 / 2 / 4 / 3 !important; z-index: 0 !important; }
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-f8cafecdae463f7afbb8 {
+  grid-area: 1 / 2 / 2 / 3 !important;
+  z-index: 1 !important;
+  padding: clamp(28px, 4vw, 48px) clamp(16px, 4vw, 48px) 0 !important;
+}
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-7a2db7907fe8dfa1ef86 {
+  grid-area: 2 / 2 / 3 / 3 !important;
+  z-index: 1 !important;
+  padding: 10px clamp(16px, 5vw, 72px) 0 !important;
+}
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-d35fd2b29192bb33deae {
+  grid-area: 3 / 2 / 4 / 3 !important;
+  z-index: 1 !important;
+  padding: 18px 16px clamp(28px, 3.5vw, 40px) !important;
+}
+section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-d35fd2b29192bb33deae .sqs-block-button-element {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 46px !important;
+  box-sizing: border-box !important;
+  padding: 12px 34px !important;
+  line-height: 1.2 !important;
+}
+/* No extra space under the line of text: the button sits right below it. */
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-7a2db7907fe8dfa1ef86 { height: auto !important; min-height: 0 !important; }
+section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-7a2db7907fe8dfa1ef86 .sqs-html-content > :last-child { margin-bottom: 0 !important; }
 
 /* ===== feature: home-paths ===== */
 /* Homepage "two paths" section: hold the original grid until the cards are built. */
@@ -184,8 +232,11 @@ section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-yui_3_17_2_1_17923
   display: inline-flex !important;
   flex: 0 0 auto !important; /* the button is set to "stretch" in Squarespace */
   width: auto !important;
-  padding-left: 2em !important;
-  padding-right: 2em !important;
+  height: auto !important;
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+  padding: 11px 2em !important;
+  line-height: 1.2 !important;
 }
 
 /* ===== feature: shop-cards ===== */
@@ -367,29 +418,68 @@ section[data-section-id="6b05ea3532316b388cfeca41"].emm-built .content-wrapper {
 .emm-faq__note { margin-top: 28px; font-size: 0.95rem; line-height: 1.6; opacity: 0.85; }
 .emm-faq__note p { margin: 0; white-space: normal !important; }
 
+/* ===== feature: store-head ===== */
+/* Store pages: Emmaus EngAGE and Emmaus At Home open the same way: the store's name and one line about
+   it, then the products. (At Home's own title section is replaced by the same heading; EngAGE had none.) */
+section[data-section-id="6b01e5e537440f14da8d2be4"] { animation: emm-hold 2.5s step-end both; }
+html.emm-has-store-head section[data-section-id="6b01e5e537440f14da8d2be4"] { display: none !important; }
+.emm-store-head { box-sizing: border-box; max-width: 900px; margin: 0 auto clamp(20px, 3vw, 36px); padding: clamp(8px, 2vw, 24px) 4vw 0; text-align: center; color: hsl(var(--black-hsl)); }
+.emm-store-head__title {
+  margin: 0;
+  font-family: var(--heading-font-font-family), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.1;
+}
+.emm-store-head__sub { margin: 0.5em 0 0; font-family: var(--body-font-font-family), Georgia, serif; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.5; }
+
+/* At Home's old title section held the space under the menu bar; with it gone, give the store that space. */
+html.emm-has-store-head .collection-6b01e5e537440f14da8d2ba2 section.product-list-section {
+  padding-top: calc(var(--emm-header-h, 110px) + 16px) !important;
+}
+/* Squarespace repeats the store's name above the products on phones; the heading above already says it. */
+.collection-type-products .product-list-header:not(:has(.nested-category-breadcrumb-link)) .nested-category-title { display: none !important; }
+/* Same product cards in both stores: no quick "Add To Cart" under each product (At Home had them,
+   EngAGE didn't); people add to cart from the product page. */
+.collection-type-products.view-list .product-list-item-add-to-cart { display: none !important; }
+/* Product names a readable size in the two-across phone grid. */
+@media (max-width: 767px) {
+  .collection-type-products.view-list .product-list-item-title { font-size: 1.1rem !important; line-height: 1.25 !important; }
+  .collection-type-products.view-list .product-list-item-price { font-size: 0.95rem !important; }
+}
+
 /* ===== feature: store-grid ===== */
-/* Store pages (activity kits, family resources, their categories): on computers, up to three products per
-   row instead of two very large ones; a category with only one or two products sits centred instead of
-   leaving an empty column. */
+/* Store pages (activity kits, family resources, their categories): on computers, three products per row
+   instead of two very large ones; a category with only one or two products sits centred.
+   (Six equal columns, each product spanning two: that keeps the grid full width and lets one or two
+   products start part-way in.) */
 @media (min-width: 1024px) {
   .collection-type-products.view-list .product-list-layout-container {
-    grid-template-columns: repeat(auto-fit, minmax(320px, 400px)) !important;
-    justify-content: center !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
     column-gap: 32px !important;
     row-gap: 56px !important;
   }
+  .collection-type-products.view-list .product-list-layout-container > .product-list-item { grid-column: span 2 !important; }
+  .collection-type-products.view-list .product-list-layout-container:not(:has(> .product-list-item:nth-child(3))) > .product-list-item:first-child { grid-column: 2 / span 2 !important; }
+  .collection-type-products.view-list .product-list-layout-container:not(:has(> .product-list-item:nth-child(2))) > .product-list-item:first-child { grid-column: 3 / span 2 !important; }
 }
+/* Squarespace sizes the store's content box to its contents; make it use the full width. */
+.collection-type-products.view-list .product-list-section .content-wrapper,
+.collection-type-products.view-list .product-list-section .content-wrapper > .content,
+.collection-type-products.view-list .product-list-section .product-list { width: 100% !important; box-sizing: border-box; }
+.collection-type-products.view-list section.product-list-section { width: 100% !important; box-sizing: border-box; }
 
 /* ===== feature: store-categories ===== */
 /* Store categories: on a category page Squarespace hides the category's own name on computers, leaving
-   just "All /". Show it after the slash ("All / Activity Kit"), and capitalise category names everywhere. */
+   just "All /". Show it after the slash ("All / Activity Kit"), only where there is a breadcrumb, and
+   capitalise category names everywhere. */
 .collection-type-products .product-list-header {
   display: flex;
   justify-content: center;
   align-items: baseline;
   gap: 0.4em;
 }
-.collection-type-products .product-list-header .nested-category-title {
+.collection-type-products .product-list-header:has(.nested-category-breadcrumb-link) .nested-category-title {
   display: inline-block !important;
   margin: 0 !important;
   font: inherit !important;
@@ -406,6 +496,47 @@ section[data-section-id="6b05ea3532316b388cfeca41"].emm-built .content-wrapper {
 .product-list-item .grid-image-hover { display: none !important; }
 .product-list-item:hover .grid-image-cover,
 .product-list-item:focus-within .grid-image-cover { opacity: 1 !important; }
+
+/* ===== feature: about-intro ===== */
+/* About page intro: her photo at the top of the left column, level with "Hi, I'm Laura..." (it started
+   well below the heading), with her name and credentials under it; her story on the right. On computers
+   the photo stays in view while reading. One column on phones. */
+section[data-section-id="6ad51228786ca512845c2dee"] .fluid-engine { animation: emm-hold 2.5s step-end both; }
+section[data-section-id="6ad51228786ca512845c2dee"].emm-built .content-wrapper {
+  min-height: 0 !important;
+  padding-top: clamp(40px, 5vw, 72px) !important;
+  padding-bottom: clamp(56px, 6vw, 96px) !important;
+}
+.emm-about {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 4vw;
+  color: hsl(var(--black-hsl));
+}
+.emm-about__aside { position: sticky; top: 120px; text-align: center; }
+.emm-about__photo { margin: 0 0 18px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: hsl(var(--lightAccent-hsl)); }
+.emm-about__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.emm-about__name { margin: 0 0 4px; font-family: var(--heading-font-font-family), Georgia, serif; font-size: 1.6rem; line-height: 1.2; }
+.emm-about__role { margin: 0; font-family: var(--body-font-font-family), Georgia, serif; font-size: 1.05rem; line-height: 1.5; }
+.emm-about__heading {
+  margin: 0 0 0.8em;
+  font-family: var(--heading-font-font-family), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.3vw, 2.9rem);
+  line-height: 1.15;
+}
+.emm-about__story { font-family: var(--body-font-font-family), Georgia, serif; font-size: 1.05rem; line-height: 1.7; }
+.emm-about__story p { margin: 0 0 1em; white-space: normal !important; }
+@media (max-width: 767px) {
+  .emm-about { grid-template-columns: minmax(0, 1fr); }
+  .emm-about__aside { position: static; width: 100%; max-width: 420px; margin: 0 auto; }
+}
 
 /* ===== feature: product-page ===== */
 /* Product pages: price and Add To Cart sit right under the title; the long description follows. */
@@ -481,7 +612,7 @@ section[data-section-id="6ad51228786ca512845c2de6"] .fluid-engine > .fe-block-12
 /* Form sections at the end of Services ("Not sure where to start?") and About ("Questions? Let's talk."):
    tighter section, smaller heading, heading and form top-aligned side by side; one column on phones. */
 section[data-section-id="6ad51228786ca512845c2dda"], section[data-section-id="6ad51228786ca512845c2dda"] .content-wrapper { min-height: 0 !important; }
-section[data-section-id="6ad51228786ca512845c2dda"] .content-wrapper { padding-top: clamp(48px, 6vw, 80px) !important; padding-bottom: clamp(48px, 6vw, 80px) !important; }
+section[data-section-id="6ad51228786ca512845c2dda"] .content-wrapper { padding-top: clamp(40px, 5vw, 64px) !important; padding-bottom: clamp(40px, 5vw, 64px) !important; }
 section[data-section-id="6ad51228786ca512845c2dda"] .fluid-engine {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) !important;
   grid-template-rows: auto !important;
@@ -501,7 +632,7 @@ section[data-section-id="6ad51228786ca512845c2dda"] .fe-block-1e187a6e97d17ae184
   section[data-section-id="6ad51228786ca512845c2dda"] .fluid-engine > .fe-block-66b49556ad70523bcd4b { grid-area: 2 / 1 / 3 / 2 !important; }
 }
 section[data-section-id="6ad51228786ca512845c2df4"], section[data-section-id="6ad51228786ca512845c2df4"] .content-wrapper { min-height: 0 !important; }
-section[data-section-id="6ad51228786ca512845c2df4"] .content-wrapper { padding-top: clamp(48px, 6vw, 80px) !important; padding-bottom: clamp(48px, 6vw, 80px) !important; }
+section[data-section-id="6ad51228786ca512845c2df4"] .content-wrapper { padding-top: clamp(40px, 5vw, 64px) !important; padding-bottom: clamp(40px, 5vw, 64px) !important; }
 section[data-section-id="6ad51228786ca512845c2df4"] .fluid-engine {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) !important;
   grid-template-rows: auto !important;
@@ -520,6 +651,55 @@ section[data-section-id="6ad51228786ca512845c2df4"] .fe-block-ccd321444bf7e9678b
   section[data-section-id="6ad51228786ca512845c2df4"] .fluid-engine { grid-template-columns: minmax(0, 1fr) !important; }
   section[data-section-id="6ad51228786ca512845c2df4"] .fluid-engine > .fe-block-e3a8b3467a9a7461fd5e { grid-area: 2 / 1 / 3 / 2 !important; }
 }
+
+/* ===== feature: compact-forms ===== */
+/* Forms (Services, About, Contact): tighter and easier to scan. Smaller gaps between fields, a shorter
+   message box, a normal-sized Submit button, and no separate "Name" heading above "First Name / Last Name"
+   (kept for screen readers). Only stable Squarespace class names are used here. */
+form.react-form-contents .field-list > .form-item,
+form.react-form-contents .field-list > .form-item > .field { margin-bottom: 12px !important; }
+form.react-form-contents .field-list > fieldset.form-item.name > .field { margin-bottom: 0 !important; }
+form.react-form-contents fieldset.form-item.name { margin-bottom: 12px !important; }
+form.react-form-contents fieldset.form-item.name > legend {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+}
+form.react-form-contents label.title,
+form.react-form-contents .field > label { line-height: 1.3 !important; margin-bottom: 4px !important; }
+form.react-form-contents input[type="text"],
+form.react-form-contents input[type="email"],
+form.react-form-contents input[type="tel"] { min-height: 40px !important; }
+form.react-form-contents textarea { height: 88px !important; min-height: 88px !important; }
+form.react-form-contents .form-submit-button {
+  padding: 12px 32px !important;
+  min-height: 0 !important;
+  height: auto !important;
+  line-height: 1.2 !important;
+}
+
+/* ===== feature: waves ===== */
+/* Wavy breaks between sections, like the one on the About page: where two sections of different
+   colours meet, a gentle wave in the next section's colour, with a thin dark line along it. */
+.emm-wave-host { position: relative !important; }
+.emm-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(14px, 2.2vw, 34px);
+  z-index: 2;
+  pointer-events: none;
+  line-height: 0;
+}
+.emm-wave svg { display: block; width: 100%; height: 100%; }
+/* Room for the wave, so it never covers the section's last line (on phones the text sits near the edge),
+   and a little matching space at the top of the section after it. */
+.emm-wave-host { padding-bottom: clamp(14px, 2.2vw, 34px) !important; }
+.emm-wave-next { padding-top: clamp(10px, 1.6vw, 24px) !important; }
 
 /* ===== feature: headings ===== */
 /* Headings ignore stray typed spaces (e.g. the big gap in "Questions?        Let's talk."). */
@@ -597,6 +777,23 @@ section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .content-wrapper {
 }
 @media (max-width: 520px) {
   .emm-footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Phones: a compact footer. Name and tagline, then every link flowing in a couple of lines
+   (no column headings), then copyright and "Back to top" on one line. */
+@media (max-width: 767px) {
+  section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .content-wrapper {
+    padding-top: 32px !important;
+    padding-bottom: 16px !important;
+  }
+  .emm-footer__top { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .emm-footer__brand { flex: 0 0 100%; margin-bottom: 12px; }
+  .emm-footer__name { margin-bottom: 0.3em; font-size: 1.4rem; white-space: normal; }
+  .emm-footer__tagline { font-size: 0.9rem; line-height: 1.5; }
+  .emm-footer__col, .emm-footer__list { display: contents; }
+  .emm-footer__heading { display: none; }
+  .emm-footer__list li { display: block; font-size: 0.95rem; }
+  .emm-footer__bottom { flex-wrap: nowrap; margin-top: 18px; padding-top: 12px; font-size: 0.78rem; }
 }
 
 /* ===== feature: focus ===== */

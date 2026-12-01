@@ -1,12 +1,12 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, header, links, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, form-sections, headings, footer, titles, alt-text, focus
+ * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-window.EMM_BUILD = "86a20b543a";
+window.EMM_BUILD = "1347a99922";
 window.EMM_STOP = false;
-window.EMM_FEATURES = ["base", "nav", "header", "links", "home-paths", "home-story", "shop-cards", "services", "faq", "store-grid", "store-categories", "store-hover", "product-page", "blog-grid", "contact-layout", "form-sections", "headings", "footer", "titles", "alt-text", "focus"];
+window.EMM_FEATURES = ["base", "nav", "nav-home", "header", "links", "home-hero", "home-paths", "home-story", "shop-cards", "services", "faq", "store-head", "store-grid", "store-categories", "store-hover", "about-intro", "product-page", "blog-grid", "contact-layout", "form-sections", "compact-forms", "waves", "headings", "footer", "titles", "alt-text", "focus"];
 
 /* ===== feature: base ===== */
 if (!window.EMM_STOP) try { (function () {
@@ -160,6 +160,42 @@ EMM.cards = function (section, heading, cards) {
 };
 })(); } catch (e) { console.warn("[emmaus] feature 'base' failed", e); }
 
+/* ===== feature: nav-home ===== */
+if (!window.EMM_STOP) try { (function () {
+// Add "Home" to the desktop and phone menus by copying an existing menu item.
+EMM.ready(function () {
+  var onHome = window.location.pathname === "/" || window.location.pathname === "";
+  var add = function (list, itemSel, activeClass) {
+    if (!list || list.querySelector(':scope > * a[href="/"]')) return;
+    var first = list.querySelector(":scope > " + itemSel);
+    if (!first) return;
+    var item = first.cloneNode(true);
+    item.classList.remove(activeClass);
+    var a = item.querySelector("a");
+    if (!a) return;
+    a.setAttribute("href", "/");
+    a.removeAttribute("aria-current");
+    // Replace the label text, wherever it sits inside the link.
+    var walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null);
+    var n, done = false;
+    while ((n = walker.nextNode())) {
+      if (!n.nodeValue.trim()) continue;
+      n.nodeValue = done ? "" : n.nodeValue.replace(n.nodeValue.trim(), "Home");
+      done = true;
+    }
+    if (onHome) { item.classList.add(activeClass); a.setAttribute("aria-current", "page"); }
+    list.insertBefore(item, list.firstChild);
+  };
+  Array.prototype.forEach.call(document.querySelectorAll(".header-nav-list"), function (list) {
+    add(list, ".header-nav-item", "header-nav-item--active");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".header-menu-nav-wrapper"), function (list) {
+    add(list, ".header-menu-nav-item", "header-menu-nav-item--active");
+  });
+  document.documentElement.classList.add("emm-nav-ready");
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'nav-home' failed", e); }
+
 /* ===== feature: links ===== */
 if (!window.EMM_STOP) try { (function () {
 // Broken link: the About page's "Browse The Kits" button pointed to /shop, which did not exist.
@@ -274,6 +310,121 @@ EMM.ready(function () {
   ]));
 });
 })(); } catch (e) { console.warn("[emmaus] feature 'faq' failed", e); }
+
+/* ===== feature: store-head ===== */
+if (!window.EMM_STOP) try { (function () {
+// Same heading on both store pages (and their category pages): name + one line, above the products.
+EMM.ready(function () {
+  var stores = {
+    "collection-6ad51226786ca512845c2d1e": { // Emmaus EngAGE
+      title: function () { return "Emmaus EngAGE"; },
+      sub: function () { return "Meaningful engagement for Assisted Living and Memory Care."; }
+    },
+    "collection-6b01e5e537440f14da8d2ba2": { // Emmaus At Home: her own title and line
+      title: function () { return EMM.text(document.querySelector(".fe-block-999fad2236a4fbddf240")) || "Emmaus At Home"; },
+      sub: function () { return EMM.text(document.querySelector(".fe-block-b4da9ee79f62e9e88759")) || "Gentle activities and resources for your loved one at home."; }
+    }
+  };
+  var key = Object.keys(stores).filter(function (k) { return document.body.classList.contains(k); })[0];
+  if (!key || !document.body.classList.contains("view-list")) return;
+  var list = document.querySelector(".product-list-section .product-list");
+  if (!list || document.querySelector(".emm-store-head")) return;
+  var s = stores[key];
+  list.parentNode.insertBefore(EMM.h("header", { class: "emm-store-head" }, [
+    EMM.h("h1", { class: "emm-store-head__title", text: s.title() }),
+    EMM.h("p", { class: "emm-store-head__sub", text: s.sub() })
+  ]), list);
+  // Keep the space under the menu bar equal to the menu bar's real height (it differs on phones).
+  var header = document.querySelector("header#header, header");
+  var setH = function () {
+    if (header) document.documentElement.style.setProperty("--emm-header-h", header.offsetHeight + "px");
+  };
+  setH();
+  window.addEventListener("resize", setH);
+  document.documentElement.classList.add("emm-has-store-head");
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'store-head' failed", e); }
+
+/* ===== feature: about-intro ===== */
+if (!window.EMM_STOP) try { (function () {
+// About page intro rebuilt from her blocks (photo, name, role, degree, heading, story), so her edits still show.
+EMM.ready(function () {
+  var s = EMM.section("6ad51228786ca512845c2dee");
+  if (!s) return;
+  var b = function (id) { return EMM.block(s, id); };
+  var img = b("6292c88d7f2afeb8e4a9"), heading = b("a5be28a909512ee33dce"), story = b("5f7628c37d940757879d");
+  if (!img || !heading || !story) { console.warn("[emmaus] about-intro: blocks not found; leaving the original layout"); return; }
+  var name = EMM.text(b("yui_3_17_2_1_1794941995931_2702"));
+  var role = EMM.text(b("yui_3_17_2_1_1794941995931_4601"));
+  var degree = EMM.text(b("yui_3_17_2_1_1794941995931_5053"));
+  EMM.replaceGrid(s, EMM.h("div", { class: "emm-about" }, [
+    EMM.h("div", { class: "emm-about__aside" }, [
+      EMM.h("figure", { class: "emm-about__photo" }, [EMM.image(img, name || "Laura Crawford")]),
+      name ? EMM.h("p", { class: "emm-about__name", text: name }) : null,
+      role ? EMM.h("p", { class: "emm-about__role", text: role }) : null,
+      degree ? EMM.h("p", { class: "emm-about__role", text: degree }) : null
+    ]),
+    EMM.h("div", { class: "emm-about__text" }, [
+      EMM.h("h2", { class: "emm-about__heading", text: EMM.text(heading) }),
+      EMM.h("div", { class: "emm-about__story", html: EMM.html(story) })
+    ])
+  ]));
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'about-intro' failed", e); }
+
+/* ===== feature: waves ===== */
+if (!window.EMM_STOP) try { (function () {
+// Add a wave at the bottom of each section whose next section has a different background colour.
+// Skips sections that already have Squarespace's own divider, hidden sections, and same-colour pairs.
+EMM.ready(function () {
+  var main = document.querySelector("main") || document.body;
+  var sections = Array.prototype.filter.call(main.querySelectorAll("section.page-section"), function (s) {
+    return !s.closest("footer") && !s.parentElement.closest("section.page-section") && getComputedStyle(s).display !== "none";
+  });
+  var bgOf = function (s) {
+    var bg = s.querySelector(".section-background");
+    var c = bg ? getComputedStyle(bg).backgroundColor : "";
+    if (!c || c === "transparent" || c === "rgba(0, 0, 0, 0)") c = getComputedStyle(s).backgroundColor;
+    return c && c !== "rgba(0, 0, 0, 0)" ? c : null;
+  };
+  var hasImage = function (s) {
+    var bg = s.querySelector(".section-background");
+    return !!(bg && bg.querySelector("img, video"));
+  };
+  var line = getComputedStyle(document.documentElement).getPropertyValue("--black-hsl").trim();
+  var stroke = line ? "hsl(" + line + ")" : "#333a35";
+  var path = "M0,22 C180,6 360,6 540,22 S900,38 1080,22 S1260,6 1440,22";
+  for (var i = 0; i < sections.length - 1; i++) {
+    var s = sections[i], next = sections[i + 1];
+    if (s.classList.contains("has-section-divider") || s.querySelector(":scope > .emm-wave")) continue;
+    var fill = bgOf(next);
+    if (!fill || hasImage(next)) continue;
+    if (!hasImage(s) && bgOf(s) === fill) continue;
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 1440 40");
+    svg.setAttribute("preserveAspectRatio", "none");
+    var shape = document.createElementNS(ns, "path");
+    shape.setAttribute("d", path + " L1440,40 L0,40 Z");
+    shape.setAttribute("fill", fill);
+    var edge = document.createElementNS(ns, "path");
+    edge.setAttribute("d", path);
+    edge.setAttribute("fill", "none");
+    edge.setAttribute("stroke", stroke);
+    edge.setAttribute("stroke-width", "2");
+    edge.setAttribute("vector-effect", "non-scaling-stroke");
+    svg.appendChild(shape);
+    svg.appendChild(edge);
+    var wrap = document.createElement("div");
+    wrap.className = "emm-wave";
+    wrap.setAttribute("aria-hidden", "true");
+    wrap.appendChild(svg);
+    s.classList.add("emm-wave-host");
+    next.classList.add("emm-wave-next");
+    s.appendChild(wrap);
+  }
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'waves' failed", e); }
 
 /* ===== feature: footer ===== */
 if (!window.EMM_STOP) try { (function () {
