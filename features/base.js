@@ -69,6 +69,15 @@ EMM.html = function (block) {
   return c ? c.innerHTML : "";
 };
 
+// The address the header menu uses for a page, by its menu label (so links follow a renamed page).
+EMM.navHref = function (label, fallback) {
+  var links = document.querySelectorAll(".header-nav-item > a, .header-menu-nav-item a");
+  for (var i = 0; i < links.length; i++) {
+    if (EMM.text(links[i]) === label) return links[i].getAttribute("href");
+  }
+  return fallback;
+};
+
 // Small element builder: EMM.h("a", {href: "/x", class: "y"}, [child, "text"])
 EMM.h = function (tag, attrs, kids) {
   var el = document.createElement(tag);

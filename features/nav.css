@@ -1,5 +1,7 @@
 /* Menu: hide the duplicate "Services2" page and put Shop first:
-   Shop, Services, Resources, About, Contact (desktop and phone menus). */
+   Shop, Services, Resources, About, Contact (desktop and phone menus).
+   Each page is matched by its old and new address, so renaming /shop-1 -> /shop or
+   /blogsinglecolumnre -> /resources in Squarespace keeps this order. */
 .header-nav-item:has(> a[href="/services2"]),
 .header-menu-nav-item:has(a[href="/services2"]) { display: none !important; }
 
@@ -7,11 +9,15 @@
 .header-menu-nav-wrapper > .header-menu-nav-item { order: 9; }
 
 .header-nav-list > .header-nav-item:has(> a[href="/shop-1"]),
-.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/shop-1"]) { order: 1; }
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/shop-1"]),
+.header-nav-list > .header-nav-item:has(> a[href="/shop"]),
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/shop"]) { order: 1; }
 .header-nav-list > .header-nav-item:has(> a[href="/services-store"]),
 .header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/services-store"]) { order: 2; }
 .header-nav-list > .header-nav-item:has(> a[href="/blogsinglecolumnre"]),
-.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/blogsinglecolumnre"]) { order: 3; }
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/blogsinglecolumnre"]),
+.header-nav-list > .header-nav-item:has(> a[href="/resources"]),
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/resources"]) { order: 3; }
 .header-nav-list > .header-nav-item:has(> a[href="/about"]),
 .header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/about"]) { order: 4; }
 .header-nav-list > .header-nav-item:has(> a[href="/contact"]),

@@ -17,9 +17,9 @@ EMM.ready(function () {
         EMM.h("p", { class: "emm-footer__name", text: name }),
         EMM.h("p", { class: "emm-footer__tagline", text: "Thoughtful activities and compassionate resources that inspire connection at every stage of aging." })
       ]),
-      col("Shop", [["/emmaus-engage", "Activity kits"], ["/emmaus-at-home", "Family resources"], ["/shop-1", "Shop all"]]),
+      col("Shop", [["/emmaus-engage", "Activity kits"], ["/emmaus-at-home", "Family resources"], [EMM.navHref("Shop", "/shop-1"), "Shop all"]]),
       col("Support", [["/services-store", "Services for families"], ["/contact", "Contact"]]),
-      col("Learn", [["/blogsinglecolumnre", "Resources"], ["/about", "About"]])
+      col("Learn", [[EMM.navHref("Resources", "/blogsinglecolumnre"), "Resources"], ["/about", "About"]])
     ]),
     EMM.h("div", { class: "emm-footer__bottom" }, [
       EMM.h("p", { class: "emm-footer__legal", text: "© " + new Date().getFullYear() + " Emmaus Connection Co. All rights reserved." }),
