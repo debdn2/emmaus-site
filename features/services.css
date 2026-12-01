@@ -45,6 +45,7 @@ section[data-section-id="6b0606e4f5f06f768b312686"] .fluid-engine {
   max-width: 1180px;
   margin: 0 auto !important;
   padding: 0 4vw !important;
+  align-items: start !important;
 }
 @media (max-width: 899px) {
   section[data-section-id="6b0605b728e10263e2aa32d5"] .fluid-engine,
@@ -55,8 +56,8 @@ section[data-section-id="6b0606e4f5f06f768b312686"] .fluid-engine > .fe-block {
   grid-area: auto !important;
   height: auto !important;
 }
-section[data-section-id="6b0605b728e10263e2aa32d5"] .fe-block-9b67470146a9c7268dc2,
-section[data-section-id="6b0606e4f5f06f768b312686"] .fe-block-82c155c358ed412e4e0f { grid-column: 1 / -1 !important; order: 0; text-align: center; }
+section[data-section-id="6b0605b728e10263e2aa32d5"] .fluid-engine > .fe-block-9b67470146a9c7268dc2,
+section[data-section-id="6b0606e4f5f06f768b312686"] .fluid-engine > .fe-block-82c155c358ed412e4e0f { grid-column: 1 / -1 !important; order: 0; text-align: center; }
 .fe-block-324fe0b30309b52d0870, .fe-block-7964c178de7b075d9e6b { order: 1; }
 .fe-block-63c118baf32a42f2e3af, .fe-block-0d2f9758899fd356861c { order: 2; }
 .fe-block-608cbdbd96c8dec1a5e2, .fe-block-432165edef321d1a901e { order: 3; }
@@ -126,3 +127,11 @@ section[data-section-id="6b0605b728e10263e2aa32d5"] .product-excerpt li::marker,
 section[data-section-id="6b0606e4f5f06f768b312686"] .product-excerpt li::marker { color: hsl(var(--accent-hsl)); }
 section[data-section-id="6b0605b728e10263e2aa32d5"] .product-purchase-controls-wrapper,
 section[data-section-id="6b0606e4f5f06f768b312686"] .product-purchase-controls-wrapper { margin-top: auto !important; padding-top: 1.2em; }
+.emm-price-terms {
+  display: block;
+  margin-top: 0.25em;
+  font-family: var(--body-font-font-family), Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: hsl(var(--black-hsl));
+}

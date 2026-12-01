@@ -180,6 +180,17 @@ EMM.ready(function () {
       EMM.h("div", { class: "emm-hero__intro", html: EMM.html(EMM.block(hero, "98fc42f4b06235fc945a")) })
     ]));
   }
+  // Prices: "$85.00" -> "$85", and terms like "every month for 3 months" on their own smaller line.
+  ["6b0605b728e10263e2aa32d5", "6b0606e4f5f06f768b312686"].forEach(function (id) {
+    var sec = EMM.section(id);
+    Array.prototype.forEach.call(sec ? sec.querySelectorAll(".product-price") : [], function (el) {
+      var m = EMM.text(el).match(/^(\$[\d,]+)(?:\.00)?(\.\d\d)?\s*(.*)$/);
+      if (!m) return;
+      el.textContent = m[1] + (m[2] || "");
+      if (m[3]) el.appendChild(EMM.h("span", { class: "emm-price-terms", text: m[3] }));
+    });
+  });
+
   var group = EMM.section("6b0606e4f5f06f768b312686");
   var h = group && group.querySelector(".fe-block-82c155c358ed412e4e0f h2");
   if (h && EMM.text(h) === "Weekly Companion") h.textContent = "Companionship at Home";

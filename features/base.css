@@ -56,9 +56,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.02); /* trims thin frames some source photos have */
   transition: transform 0.4s ease;
 }
-.emm-card:hover .emm-card__media img { transform: scale(1.03); }
+.emm-card:hover .emm-card__media img { transform: scale(1.05); }
 .emm-card__body {
   display: flex;
   flex: 1;
