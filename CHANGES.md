@@ -9,6 +9,7 @@ put `# ` in front of that line and run `scripts/promote.sh "..."` to switch just
 - Made the header slimmer so every page starts higher. [header]
 - Fixed the About page's "Browse The Kits" button, which went to a "page not found" error. [links]
 - Turned the homepage's two paths into cards you can click anywhere on, each with a clear "Shop activity kits" or "Shop family resources" link that goes to the right store (the photos used to lead to a "page not found" error). [home-paths]
+- Homepage: tidied the "Rooted in experience" section, with the heading on one side and one easy-to-read column of text on the other, the "Get to know me" button right under it. [home-story]
 - Gave the Shop page the same clickable cards, with a short line explaining each collection. [shop-cards]
 - Replaced the Services banner picture with real text, so it's sharp on phones and Google can read it. [services]
 - Removed the duplicate list on the Services page, so each service appears once. [services]

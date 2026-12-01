@@ -1,12 +1,12 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, header, links, home-paths, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, form-sections, headings, footer, titles, alt-text, focus
+ * On:  base, nav, header, links, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, form-sections, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-window.EMM_BUILD = "e6707494c4";
+window.EMM_BUILD = "c86532be01";
 window.EMM_STOP = false;
-window.EMM_FEATURES = ["base", "nav", "header", "links", "home-paths", "shop-cards", "services", "faq", "store-grid", "store-categories", "store-hover", "product-page", "blog-grid", "contact-layout", "form-sections", "headings", "footer", "titles", "alt-text", "focus"];
+window.EMM_FEATURES = ["base", "nav", "header", "links", "home-paths", "home-story", "shop-cards", "services", "faq", "store-grid", "store-categories", "store-hover", "product-page", "blog-grid", "contact-layout", "form-sections", "headings", "footer", "titles", "alt-text", "focus"];
 
 /* ===== feature: base ===== */
 if (!window.EMM_STOP) try { (function () {

@@ -1,10 +1,10 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, header, links, home-paths, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, form-sections, headings, footer, titles, alt-text, focus
+ * On:  base, nav, header, links, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, form-sections, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "e6707494c4"; }
+:root { --emm-build: "c86532be01"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -149,6 +149,37 @@
 /* Homepage "two paths" section: hold the original grid until the cards are built. */
 section[data-section-id="6ad520781b1f274afeb5ffbe"] .fluid-engine { animation: emm-hold 2.5s step-end both; }
 section[data-section-id="6ad520781b1f274afeb5ffbe"].emm-built .content-wrapper { padding-top: clamp(48px, 7vw, 96px) !important; padding-bottom: clamp(48px, 7vw, 96px) !important; }
+
+/* ===== feature: home-story ===== */
+/* Homepage "Rooted in experience, driven by purpose.": heading on the left with normal line spacing,
+   one readable column of text on the right, and "Get to know me" right under it (it floated off to the side). */
+section[data-section-id="6ad51228786ca512845c2e12"] .content-wrapper { min-height: 0 !important; padding-top: clamp(56px, 7vw, 96px) !important; padding-bottom: clamp(56px, 7vw, 96px) !important; }
+section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) !important;
+  grid-template-rows: auto auto auto !important;
+  column-gap: clamp(32px, 6vw, 96px) !important;
+  row-gap: 14px !important;
+  align-items: start !important;
+  box-sizing: border-box;
+  max-width: 1180px;
+  margin: 0 auto !important;
+  padding: 0 4vw !important;
+}
+section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-51fc4c512dd1d685cb75 { grid-area: 1 / 1 / 4 / 2 !important; }
+section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-954b532d0b1a2c10b992 { grid-area: 1 / 2 / 2 / 3 !important; }
+section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-5b48f91afc5e59ce1b66 { grid-area: 2 / 2 / 3 / 3 !important; }
+section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-yui_3_17_2_1_1792355904408_8170 { grid-area: 3 / 2 / 4 / 3 !important; margin-top: 10px; }
+section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-51fc4c512dd1d685cb75 h2 { line-height: 1.12 !important; font-size: clamp(2.2rem, 3.8vw, 3.4rem) !important; margin: 0 !important; }
+section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-51fc4c512dd1d685cb75 p, section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-51fc4c512dd1d685cb75 h2 + * { margin-top: 0 !important; }
+section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-yui_3_17_2_1_1792355904408_8170 .sqs-block-button-container,
+section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-yui_3_17_2_1_1792355904408_8170 .sqs-block-content { text-align: left !important; justify-content: flex-start !important; }
+@media (max-width: 767px) {
+  section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto !important; }
+  section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-51fc4c512dd1d685cb75 { grid-area: 1 / 1 / 2 / 2 !important; }
+  section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-954b532d0b1a2c10b992 { grid-area: 2 / 1 / 3 / 2 !important; }
+  section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-5b48f91afc5e59ce1b66 { grid-area: 3 / 1 / 4 / 2 !important; }
+  section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-yui_3_17_2_1_1792355904408_8170 { grid-area: 4 / 1 / 5 / 2 !important; }
+}
 
 /* ===== feature: shop-cards ===== */
 /* Shop page: hold the original grid until the cards are built. */
