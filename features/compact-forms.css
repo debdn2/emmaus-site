@@ -1,0 +1,27 @@
+/* Forms (Services, About, Contact): tighter and easier to scan. Smaller gaps between fields, a shorter
+   message box, a normal-sized Submit button, and no separate "Name" heading above "First Name / Last Name"
+   (kept for screen readers). Only stable Squarespace class names are used here. */
+form.react-form-contents .field-list > .form-item,
+form.react-form-contents .field-list > .form-item > .field { margin-bottom: 12px !important; }
+form.react-form-contents .field-list > fieldset.form-item.name > .field { margin-bottom: 0 !important; }
+form.react-form-contents fieldset.form-item.name { margin-bottom: 12px !important; }
+form.react-form-contents fieldset.form-item.name > legend {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+}
+form.react-form-contents label.title,
+form.react-form-contents .field > label { line-height: 1.3 !important; margin-bottom: 4px !important; }
+form.react-form-contents input[type="text"],
+form.react-form-contents input[type="email"],
+form.react-form-contents input[type="tel"] { min-height: 40px !important; }
+form.react-form-contents textarea { height: 88px !important; min-height: 88px !important; }
+form.react-form-contents .form-submit-button {
+  padding: 12px 32px !important;
+  min-height: 0 !important;
+  height: auto !important;
+  line-height: 1.2 !important;
+}

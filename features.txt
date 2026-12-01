@@ -18,6 +18,7 @@ product-page
 blog-grid
 contact-layout
 form-sections
+compact-forms
 headings
 footer
 titles

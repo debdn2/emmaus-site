@@ -1,7 +1,7 @@
 /* Form sections at the end of Services ("Not sure where to start?") and About ("Questions? Let's talk."):
    tighter section, smaller heading, heading and form top-aligned side by side; one column on phones. */
 section[data-section-id="6ad51228786ca512845c2dda"], section[data-section-id="6ad51228786ca512845c2dda"] .content-wrapper { min-height: 0 !important; }
-section[data-section-id="6ad51228786ca512845c2dda"] .content-wrapper { padding-top: clamp(48px, 6vw, 80px) !important; padding-bottom: clamp(48px, 6vw, 80px) !important; }
+section[data-section-id="6ad51228786ca512845c2dda"] .content-wrapper { padding-top: clamp(40px, 5vw, 64px) !important; padding-bottom: clamp(40px, 5vw, 64px) !important; }
 section[data-section-id="6ad51228786ca512845c2dda"] .fluid-engine {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) !important;
   grid-template-rows: auto !important;
@@ -21,7 +21,7 @@ section[data-section-id="6ad51228786ca512845c2dda"] .fe-block-1e187a6e97d17ae184
   section[data-section-id="6ad51228786ca512845c2dda"] .fluid-engine > .fe-block-66b49556ad70523bcd4b { grid-area: 2 / 1 / 3 / 2 !important; }
 }
 section[data-section-id="6ad51228786ca512845c2df4"], section[data-section-id="6ad51228786ca512845c2df4"] .content-wrapper { min-height: 0 !important; }
-section[data-section-id="6ad51228786ca512845c2df4"] .content-wrapper { padding-top: clamp(48px, 6vw, 80px) !important; padding-bottom: clamp(48px, 6vw, 80px) !important; }
+section[data-section-id="6ad51228786ca512845c2df4"] .content-wrapper { padding-top: clamp(40px, 5vw, 64px) !important; padding-bottom: clamp(40px, 5vw, 64px) !important; }
 section[data-section-id="6ad51228786ca512845c2df4"] .fluid-engine {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) !important;
   grid-template-rows: auto !important;

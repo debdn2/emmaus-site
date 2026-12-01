@@ -23,6 +23,7 @@ put `# ` in front of that line and run `scripts/promote.sh "..."` to switch just
 - On product pages, the price and Add To Cart now sit right under the title instead of below the long description. [product-page]
 - Contact page: the form now sits right under the intro, with the photo filling the space beside it, so there's no empty gap. [contact-layout]
 - Tightened the form sections at the bottom of Services and About: less empty space, a smaller heading, lined up with the form. [form-sections]
+- Made the forms (Services, About, Contact) more compact: smaller gaps between fields, a shorter message box and a normal-sized Submit button. [compact-forms]
 - Fixed the big gap in "Questions? Let's talk." on the Contact page. [headings]
 - Gave every page a proper footer: dark green with the name and tagline, three columns of links (Shop, Support, Learn), and a copyright line with "Back to top" (this also removed "Made with Squarespace" and the icons that linked to Squarespace's own social accounts). [footer]
 - Fixed the page names shown in browser tabs ("Store 2", "Services2", and a stray "<br/>" in one blog post title). [titles]

@@ -1,10 +1,10 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, header, links, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, form-sections, headings, footer, titles, alt-text, focus
+ * On:  base, nav, header, links, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, form-sections, compact-forms, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "86a20b543a"; }
+:root { --emm-build: "9de874c421"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -481,7 +481,7 @@ section[data-section-id="6ad51228786ca512845c2de6"] .fluid-engine > .fe-block-12
 /* Form sections at the end of Services ("Not sure where to start?") and About ("Questions? Let's talk."):
    tighter section, smaller heading, heading and form top-aligned side by side; one column on phones. */
 section[data-section-id="6ad51228786ca512845c2dda"], section[data-section-id="6ad51228786ca512845c2dda"] .content-wrapper { min-height: 0 !important; }
-section[data-section-id="6ad51228786ca512845c2dda"] .content-wrapper { padding-top: clamp(48px, 6vw, 80px) !important; padding-bottom: clamp(48px, 6vw, 80px) !important; }
+section[data-section-id="6ad51228786ca512845c2dda"] .content-wrapper { padding-top: clamp(40px, 5vw, 64px) !important; padding-bottom: clamp(40px, 5vw, 64px) !important; }
 section[data-section-id="6ad51228786ca512845c2dda"] .fluid-engine {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) !important;
   grid-template-rows: auto !important;
@@ -501,7 +501,7 @@ section[data-section-id="6ad51228786ca512845c2dda"] .fe-block-1e187a6e97d17ae184
   section[data-section-id="6ad51228786ca512845c2dda"] .fluid-engine > .fe-block-66b49556ad70523bcd4b { grid-area: 2 / 1 / 3 / 2 !important; }
 }
 section[data-section-id="6ad51228786ca512845c2df4"], section[data-section-id="6ad51228786ca512845c2df4"] .content-wrapper { min-height: 0 !important; }
-section[data-section-id="6ad51228786ca512845c2df4"] .content-wrapper { padding-top: clamp(48px, 6vw, 80px) !important; padding-bottom: clamp(48px, 6vw, 80px) !important; }
+section[data-section-id="6ad51228786ca512845c2df4"] .content-wrapper { padding-top: clamp(40px, 5vw, 64px) !important; padding-bottom: clamp(40px, 5vw, 64px) !important; }
 section[data-section-id="6ad51228786ca512845c2df4"] .fluid-engine {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) !important;
   grid-template-rows: auto !important;
@@ -519,6 +519,35 @@ section[data-section-id="6ad51228786ca512845c2df4"] .fe-block-ccd321444bf7e9678b
 @media (max-width: 767px) {
   section[data-section-id="6ad51228786ca512845c2df4"] .fluid-engine { grid-template-columns: minmax(0, 1fr) !important; }
   section[data-section-id="6ad51228786ca512845c2df4"] .fluid-engine > .fe-block-e3a8b3467a9a7461fd5e { grid-area: 2 / 1 / 3 / 2 !important; }
+}
+
+/* ===== feature: compact-forms ===== */
+/* Forms (Services, About, Contact): tighter and easier to scan. Smaller gaps between fields, a shorter
+   message box, a normal-sized Submit button, and no separate "Name" heading above "First Name / Last Name"
+   (kept for screen readers). Only stable Squarespace class names are used here. */
+form.react-form-contents .field-list > .form-item,
+form.react-form-contents .field-list > .form-item > .field { margin-bottom: 12px !important; }
+form.react-form-contents .field-list > fieldset.form-item.name > .field { margin-bottom: 0 !important; }
+form.react-form-contents fieldset.form-item.name { margin-bottom: 12px !important; }
+form.react-form-contents fieldset.form-item.name > legend {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+}
+form.react-form-contents label.title,
+form.react-form-contents .field > label { line-height: 1.3 !important; margin-bottom: 4px !important; }
+form.react-form-contents input[type="text"],
+form.react-form-contents input[type="email"],
+form.react-form-contents input[type="tel"] { min-height: 40px !important; }
+form.react-form-contents textarea { height: 88px !important; min-height: 88px !important; }
+form.react-form-contents .form-submit-button {
+  padding: 12px 32px !important;
+  min-height: 0 !important;
+  height: auto !important;
+  line-height: 1.2 !important;
 }
 
 /* ===== feature: headings ===== */
