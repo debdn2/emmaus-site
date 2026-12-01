@@ -4,7 +4,7 @@
  * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "c9f592295e"; }
+:root { --emm-build: "cd1456e9de"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -467,6 +467,7 @@ html.emm-store-head .collection-6b01e5e537440f14da8d2ba2 section.product-list-se
 .collection-type-products.view-list .product-list-section .content-wrapper,
 .collection-type-products.view-list .product-list-section .content-wrapper > .content,
 .collection-type-products.view-list .product-list-section .product-list { width: 100% !important; box-sizing: border-box; }
+.collection-type-products.view-list section.product-list-section { width: 100% !important; box-sizing: border-box; }
 
 /* ===== feature: store-categories ===== */
 /* Store categories: on a category page Squarespace hides the category's own name on computers, leaving

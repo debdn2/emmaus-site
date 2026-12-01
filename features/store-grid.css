@@ -16,3 +16,4 @@
 .collection-type-products.view-list .product-list-section .content-wrapper,
 .collection-type-products.view-list .product-list-section .content-wrapper > .content,
 .collection-type-products.view-list .product-list-section .product-list { width: 100% !important; box-sizing: border-box; }
+.collection-type-products.view-list section.product-list-section { width: 100% !important; box-sizing: border-box; }
