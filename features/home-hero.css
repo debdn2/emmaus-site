@@ -1,7 +1,7 @@
 /* Homepage hero: the dark box hugs the words and "Explore Resources" sits right under the line of text,
    instead of a tall box with the button far below. Same photo, words and button. */
 section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine {
-  grid-template-columns: minmax(16px, 1fr) minmax(0, 860px) minmax(16px, 1fr) !important;
+  grid-template-columns: minmax(16px, 1fr) minmax(0, 780px) minmax(16px, 1fr) !important;
   grid-template-rows: auto auto auto !important;
   align-content: center !important;
   row-gap: 0 !important;
@@ -22,7 +22,7 @@ section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-7a
 section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-d35fd2b29192bb33deae {
   grid-area: 3 / 2 / 4 / 3 !important;
   z-index: 1 !important;
-  padding: 18px 16px clamp(28px, 3.5vw, 40px) !important;
+  padding: 14px 16px clamp(26px, 3vw, 36px) !important;
 }
 section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-d35fd2b29192bb33deae .sqs-block-button-element {
   flex: 0 0 auto !important;
@@ -35,4 +35,6 @@ section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-d35fd2b29192bb33de
 }
 /* No extra space under the line of text: the button sits right below it. */
 section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-7a2db7907fe8dfa1ef86 { height: auto !important; min-height: 0 !important; }
-section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-7a2db7907fe8dfa1ef86 .sqs-html-content > :last-child { margin-bottom: 0 !important; }
+section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-7a2db7907fe8dfa1ef86 .sqs-html-content > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-7a2db7907fe8dfa1ef86 .sqs-html-content > p:empty,
+section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-7a2db7907fe8dfa1ef86 .sqs-html-content > p:has(> br:only-child) { display: none !important; }

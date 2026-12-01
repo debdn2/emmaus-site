@@ -4,7 +4,7 @@
  * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-window.EMM_BUILD = "2e4b823a02";
+window.EMM_BUILD = "86ab5ff0fc";
 window.EMM_STOP = false;
 window.EMM_FEATURES = ["base", "nav", "nav-home", "header", "links", "home-hero", "home-paths", "home-story", "shop-cards", "services", "faq", "store-head", "store-grid", "store-categories", "store-hover", "about-intro", "product-page", "blog-grid", "contact-layout", "form-sections", "compact-forms", "waves", "motion", "headings", "footer", "titles", "alt-text", "focus"];
 
@@ -205,6 +205,27 @@ EMM.ready(function () {
   if (kits) kits.setAttribute("href", "/emmaus-engage");
 });
 })(); } catch (e) { console.warn("[emmaus] feature 'links' failed", e); }
+
+/* ===== feature: home-hero ===== */
+if (!window.EMM_STOP) try { (function () {
+// Homepage hero photo: Squarespace loads a small version (about 700px wide) and stretches it across the
+// screen, which looks soft. Load the full-size original she uploaded instead.
+EMM.ready(function () {
+  var img = document.querySelector('section[data-section-id="6ad51228786ca512845c2dfe"] .section-background img');
+  if (!img) return;
+  var base = (img.getAttribute("data-src") || img.getAttribute("data-image") || img.currentSrc || img.src || "").split("?")[0];
+  if (!base) return;
+  var full = base + "?format=2500w";
+  var pre = new Image();
+  pre.onload = function () {
+    img.setAttribute("data-load", "false"); // stop Squarespace swapping it back to a smaller size
+    img.removeAttribute("srcset");
+    img.removeAttribute("sizes");
+    img.src = full;
+  };
+  pre.src = full;
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'home-hero' failed", e); }
 
 /* ===== feature: home-paths ===== */
 if (!window.EMM_STOP) try { (function () {
