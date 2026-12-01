@@ -1,10 +1,10 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, header, links, home-paths, shop-cards, services, faq, store-grid, product-page, blog-grid, contact-layout, headings, footer, titles, alt-text, focus
+ * On:  base, nav, header, links, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, form-sections, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "9ab094bbf7"; }
+:root { --emm-build: "86a20b543a"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -104,7 +104,9 @@
 
 /* ===== feature: nav ===== */
 /* Menu: hide the duplicate "Services2" page and put Shop first:
-   Shop, Services, Resources, About, Contact (desktop and phone menus). */
+   Shop, Services, Resources, About, Contact (desktop and phone menus).
+   Each page is matched by its old and new address, so renaming /shop-1 -> /shop or
+   /blogsinglecolumnre -> /resources in Squarespace keeps this order. */
 .header-nav-item:has(> a[href="/services2"]),
 .header-menu-nav-item:has(a[href="/services2"]) { display: none !important; }
 
@@ -112,11 +114,15 @@
 .header-menu-nav-wrapper > .header-menu-nav-item { order: 9; }
 
 .header-nav-list > .header-nav-item:has(> a[href="/shop-1"]),
-.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/shop-1"]) { order: 1; }
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/shop-1"]),
+.header-nav-list > .header-nav-item:has(> a[href="/shop"]),
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/shop"]) { order: 1; }
 .header-nav-list > .header-nav-item:has(> a[href="/services-store"]),
 .header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/services-store"]) { order: 2; }
 .header-nav-list > .header-nav-item:has(> a[href="/blogsinglecolumnre"]),
-.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/blogsinglecolumnre"]) { order: 3; }
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/blogsinglecolumnre"]),
+.header-nav-list > .header-nav-item:has(> a[href="/resources"]),
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/resources"]) { order: 3; }
 .header-nav-list > .header-nav-item:has(> a[href="/about"]),
 .header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/about"]) { order: 4; }
 .header-nav-list > .header-nav-item:has(> a[href="/contact"]),
@@ -143,6 +149,44 @@
 /* Homepage "two paths" section: hold the original grid until the cards are built. */
 section[data-section-id="6ad520781b1f274afeb5ffbe"] .fluid-engine { animation: emm-hold 2.5s step-end both; }
 section[data-section-id="6ad520781b1f274afeb5ffbe"].emm-built .content-wrapper { padding-top: clamp(48px, 7vw, 96px) !important; padding-bottom: clamp(48px, 7vw, 96px) !important; }
+
+/* ===== feature: home-story ===== */
+/* Homepage "Rooted in experience, driven by purpose.": heading on the left with normal line spacing,
+   one readable column of text on the right, and "Get to know me" right under it (it floated off to the side). */
+section[data-section-id="6ad51228786ca512845c2e12"] .content-wrapper { min-height: 0 !important; padding-top: clamp(56px, 7vw, 96px) !important; padding-bottom: clamp(56px, 7vw, 96px) !important; }
+section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) !important;
+  grid-template-rows: auto auto auto !important;
+  column-gap: clamp(32px, 6vw, 96px) !important;
+  row-gap: 14px !important;
+  align-items: start !important;
+  box-sizing: border-box;
+  max-width: 1180px;
+  margin: 0 auto !important;
+  padding: 0 4vw !important;
+}
+section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-51fc4c512dd1d685cb75 { grid-area: 1 / 1 / 4 / 2 !important; }
+section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-954b532d0b1a2c10b992 { grid-area: 1 / 2 / 2 / 3 !important; }
+section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-5b48f91afc5e59ce1b66 { grid-area: 2 / 2 / 3 / 3 !important; }
+section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-yui_3_17_2_1_1792355904408_8170 { grid-area: 3 / 2 / 4 / 3 !important; margin-top: 10px; }
+section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-51fc4c512dd1d685cb75 h2 { line-height: 1.12 !important; font-size: clamp(2.2rem, 3.8vw, 3.4rem) !important; margin: 0 !important; }
+section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-51fc4c512dd1d685cb75 p, section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-51fc4c512dd1d685cb75 h2 + * { margin-top: 0 !important; }
+section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-yui_3_17_2_1_1792355904408_8170 .sqs-block-button-container,
+section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-yui_3_17_2_1_1792355904408_8170 .sqs-block-content { text-align: left !important; justify-content: flex-start !important; }
+@media (max-width: 767px) {
+  section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto !important; }
+  section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-51fc4c512dd1d685cb75 { grid-area: 1 / 1 / 2 / 2 !important; }
+  section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-954b532d0b1a2c10b992 { grid-area: 2 / 1 / 3 / 2 !important; }
+  section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-5b48f91afc5e59ce1b66 { grid-area: 3 / 1 / 4 / 2 !important; }
+  section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-yui_3_17_2_1_1792355904408_8170 { grid-area: 4 / 1 / 5 / 2 !important; }
+}
+section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-yui_3_17_2_1_1792355904408_8170 .sqs-block-button-element {
+  display: inline-flex !important;
+  flex: 0 0 auto !important; /* the button is set to "stretch" in Squarespace */
+  width: auto !important;
+  padding-left: 2em !important;
+  padding-right: 2em !important;
+}
 
 /* ===== feature: shop-cards ===== */
 /* Shop page: hold the original grid until the cards are built. */
@@ -324,15 +368,44 @@ section[data-section-id="6b05ea3532316b388cfeca41"].emm-built .content-wrapper {
 .emm-faq__note p { margin: 0; white-space: normal !important; }
 
 /* ===== feature: store-grid ===== */
-/* Store pages (activity kits, family resources): three products per row on computers instead of two
-   very large ones, so a collection fits in far less scrolling. */
+/* Store pages (activity kits, family resources, their categories): on computers, up to three products per
+   row instead of two very large ones; a category with only one or two products sits centred instead of
+   leaving an empty column. */
 @media (min-width: 1024px) {
   .collection-type-products.view-list .product-list-layout-container {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 400px)) !important;
+    justify-content: center !important;
     column-gap: 32px !important;
     row-gap: 56px !important;
   }
 }
+
+/* ===== feature: store-categories ===== */
+/* Store categories: on a category page Squarespace hides the category's own name on computers, leaving
+   just "All /". Show it after the slash ("All / Activity Kit"), and capitalise category names everywhere. */
+.collection-type-products .product-list-header {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.4em;
+}
+.collection-type-products .product-list-header .nested-category-title {
+  display: inline-block !important;
+  margin: 0 !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+  text-transform: capitalize;
+}
+.collection-type-products .product-list-category-link,
+.collection-type-products .nested-category-tree-wrapper a { text-transform: capitalize; }
+
+/* ===== feature: store-hover ===== */
+/* Store pages: keep each product's main photo in place when the mouse passes over it, instead of
+   swapping to a different picture. */
+.product-list-item .grid-image-hover { display: none !important; }
+.product-list-item:hover .grid-image-cover,
+.product-list-item:focus-within .grid-image-cover { opacity: 1 !important; }
 
 /* ===== feature: product-page ===== */
 /* Product pages: price and Add To Cart sit right under the title; the long description follows. */
@@ -404,36 +477,126 @@ section[data-section-id="6ad51228786ca512845c2de6"] .fluid-engine > .fe-block-12
   }
 }
 
+/* ===== feature: form-sections ===== */
+/* Form sections at the end of Services ("Not sure where to start?") and About ("Questions? Let's talk."):
+   tighter section, smaller heading, heading and form top-aligned side by side; one column on phones. */
+section[data-section-id="6ad51228786ca512845c2dda"], section[data-section-id="6ad51228786ca512845c2dda"] .content-wrapper { min-height: 0 !important; }
+section[data-section-id="6ad51228786ca512845c2dda"] .content-wrapper { padding-top: clamp(48px, 6vw, 80px) !important; padding-bottom: clamp(48px, 6vw, 80px) !important; }
+section[data-section-id="6ad51228786ca512845c2dda"] .fluid-engine {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) !important;
+  grid-template-rows: auto !important;
+  column-gap: clamp(32px, 5vw, 80px) !important;
+  row-gap: 28px !important;
+  align-items: start !important;
+  box-sizing: border-box;
+  max-width: 1180px;
+  margin: 0 auto !important;
+  padding: 0 4vw !important;
+}
+section[data-section-id="6ad51228786ca512845c2dda"] .fluid-engine > .fe-block-1e187a6e97d17ae1845e { grid-area: 1 / 1 / 2 / 2 !important; }
+section[data-section-id="6ad51228786ca512845c2dda"] .fluid-engine > .fe-block-66b49556ad70523bcd4b { grid-area: 1 / 2 / 2 / 3 !important; }
+section[data-section-id="6ad51228786ca512845c2dda"] .fe-block-1e187a6e97d17ae1845e h1 { font-size: clamp(2.1rem, 3.4vw, 3rem) !important; line-height: 1.1 !important; margin-top: 0 !important; }
+@media (max-width: 767px) {
+  section[data-section-id="6ad51228786ca512845c2dda"] .fluid-engine { grid-template-columns: minmax(0, 1fr) !important; }
+  section[data-section-id="6ad51228786ca512845c2dda"] .fluid-engine > .fe-block-66b49556ad70523bcd4b { grid-area: 2 / 1 / 3 / 2 !important; }
+}
+section[data-section-id="6ad51228786ca512845c2df4"], section[data-section-id="6ad51228786ca512845c2df4"] .content-wrapper { min-height: 0 !important; }
+section[data-section-id="6ad51228786ca512845c2df4"] .content-wrapper { padding-top: clamp(48px, 6vw, 80px) !important; padding-bottom: clamp(48px, 6vw, 80px) !important; }
+section[data-section-id="6ad51228786ca512845c2df4"] .fluid-engine {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) !important;
+  grid-template-rows: auto !important;
+  column-gap: clamp(32px, 5vw, 80px) !important;
+  row-gap: 28px !important;
+  align-items: start !important;
+  box-sizing: border-box;
+  max-width: 1180px;
+  margin: 0 auto !important;
+  padding: 0 4vw !important;
+}
+section[data-section-id="6ad51228786ca512845c2df4"] .fluid-engine > .fe-block-ccd321444bf7e9678bcc { grid-area: 1 / 1 / 2 / 2 !important; }
+section[data-section-id="6ad51228786ca512845c2df4"] .fluid-engine > .fe-block-e3a8b3467a9a7461fd5e { grid-area: 1 / 2 / 2 / 3 !important; }
+section[data-section-id="6ad51228786ca512845c2df4"] .fe-block-ccd321444bf7e9678bcc h1 { font-size: clamp(2.1rem, 3.4vw, 3rem) !important; line-height: 1.1 !important; margin-top: 0 !important; }
+@media (max-width: 767px) {
+  section[data-section-id="6ad51228786ca512845c2df4"] .fluid-engine { grid-template-columns: minmax(0, 1fr) !important; }
+  section[data-section-id="6ad51228786ca512845c2df4"] .fluid-engine > .fe-block-e3a8b3467a9a7461fd5e { grid-area: 2 / 1 / 3 / 2 !important; }
+}
+
 /* ===== feature: headings ===== */
 /* Headings ignore stray typed spaces (e.g. the big gap in "Questions?        Let's talk."). */
 .sqs-html-content h1, .sqs-html-content h2, .sqs-html-content h3, .sqs-html-content h4 { white-space: normal !important; }
 
 /* ===== feature: footer ===== */
-/* Footer: no "Made with Squarespace", no icons linking to Squarespace's own social accounts;
-   simple links to every part of the site instead. */
+/* Footer: a finished, formal footer on every page — dark green with a terracotta rule, the name and
+   tagline, three columns of links, and a bottom line with the copyright and "Back to top".
+   Removes "Made with Squarespace" and the icons that linked to Squarespace's own social accounts. */
 section[data-section-id="6ad51228786ca512845c2e2b"] .fluid-engine { animation: emm-hold 2.5s step-end both; }
-section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .content-wrapper { padding-top: 56px !important; padding-bottom: 40px !important; }
 .fe-block-079fabfa9d42af1d6a38, .fe-block-de7d421d92dfd93a0d57 { display: none !important; }
+
+section[data-section-id="6ad51228786ca512845c2e2b"].emm-built {
+  background: hsl(var(--darkAccent-hsl)) !important;
+  border-top: 4px solid hsl(var(--accent-hsl));
+  color: hsl(var(--white-hsl));
+}
+section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .section-border,
+section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .section-background { display: none !important; }
+section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .content-wrapper {
+  min-height: 0 !important;
+  padding-top: clamp(48px, 6vw, 72px) !important;
+  padding-bottom: 28px !important;
+}
+
 .emm-footer {
   box-sizing: border-box;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: end;
-  gap: 24px 48px;
   width: 100%;
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 4vw;
+  color: hsl(var(--white-hsl));
+  font-family: var(--body-font-font-family), Georgia, serif;
 }
-.emm-footer__brand { font-family: var(--heading-font-font-family), Georgia, serif; font-size: clamp(1.7rem, 2.8vw, 2.5rem); line-height: 1.1; white-space: nowrap; }
-.emm-footer__nav { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: flex-end; }
-.emm-footer__nav a { color: inherit !important; text-decoration: none !important; font-family: var(--body-font-font-family), Georgia, serif; }
-.emm-footer__nav a:hover { text-decoration: underline !important; text-underline-offset: 4px; }
-.emm-footer__legal { grid-column: 1 / -1; margin: 8px 0 0; font-size: 0.875rem; opacity: 0.75; }
-@media (max-width: 767px) {
-  .emm-footer { grid-template-columns: minmax(0, 1fr); }
-  .emm-footer__brand { white-space: normal; }
-  .emm-footer__nav { justify-content: flex-start; }
+.emm-footer p { color: inherit !important; }
+.emm-footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 40px clamp(24px, 4vw, 56px);
+}
+.emm-footer__name {
+  margin: 0 0 0.6em;
+  font-family: var(--heading-font-font-family), Georgia, serif;
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  line-height: 1.15;
+}
+@media (min-width: 900px) { .emm-footer__name { white-space: nowrap; } }
+.emm-footer__tagline { margin: 0; max-width: 34ch; font-size: 0.98rem; line-height: 1.6; opacity: 0.85; }
+.emm-footer__heading {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.emm-footer__list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.emm-footer__list li { margin: 0; padding: 0; }
+.emm-footer a { color: inherit !important; text-decoration: none !important; }
+.emm-footer a:hover { text-decoration: underline !important; text-underline-offset: 4px; }
+.emm-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: clamp(40px, 5vw, 56px);
+  padding-top: 20px;
+  border-top: 1px solid hsla(var(--white-hsl), 0.25);
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+.emm-footer__legal { margin: 0; }
+@media (max-width: 899px) {
+  .emm-footer__top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .emm-footer__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .emm-footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ===== feature: focus ===== */

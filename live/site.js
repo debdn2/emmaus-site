@@ -1,12 +1,12 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, header, links, home-paths, shop-cards, services, faq, store-grid, product-page, blog-grid, contact-layout, headings, footer, titles, alt-text, focus
+ * On:  base, nav, header, links, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, form-sections, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-window.EMM_BUILD = "9ab094bbf7";
+window.EMM_BUILD = "86a20b543a";
 window.EMM_STOP = false;
-window.EMM_FEATURES = ["base", "nav", "header", "links", "home-paths", "shop-cards", "services", "faq", "store-grid", "product-page", "blog-grid", "contact-layout", "headings", "footer", "titles", "alt-text", "focus"];
+window.EMM_FEATURES = ["base", "nav", "header", "links", "home-paths", "home-story", "shop-cards", "services", "faq", "store-grid", "store-categories", "store-hover", "product-page", "blog-grid", "contact-layout", "form-sections", "headings", "footer", "titles", "alt-text", "focus"];
 
 /* ===== feature: base ===== */
 if (!window.EMM_STOP) try { (function () {
@@ -81,6 +81,15 @@ EMM.html = function (block) {
   return c ? c.innerHTML : "";
 };
 
+// The address the header menu uses for a page, by its menu label (so links follow a renamed page).
+EMM.navHref = function (label, fallback) {
+  var links = document.querySelectorAll(".header-nav-item > a, .header-menu-nav-item a");
+  for (var i = 0; i < links.length; i++) {
+    if (EMM.text(links[i]) === label) return links[i].getAttribute("href");
+  }
+  return fallback;
+};
+
 // Small element builder: EMM.h("a", {href: "/x", class: "y"}, [child, "text"])
 EMM.h = function (tag, attrs, kids) {
   var el = document.createElement(tag);
@@ -153,14 +162,11 @@ EMM.cards = function (section, heading, cards) {
 
 /* ===== feature: links ===== */
 if (!window.EMM_STOP) try { (function () {
-// Broken links: the About page's "Browse The Kits" button (and anything else) pointed to /shop,
-// which does not exist. Send the kits button to the kits, and any other /shop link to the Shop page.
+// Broken link: the About page's "Browse The Kits" button pointed to /shop, which did not exist.
+// Send it straight to the activity kits.
 EMM.ready(function () {
-  var kits = document.querySelector('.fe-block-yui_3_17_2_1_1794943218993_3617 a[href="/shop"]');
+  var kits = document.querySelector('.fe-block-yui_3_17_2_1_1794943218993_3617 a[href="/shop"], .fe-block-yui_3_17_2_1_1794943218993_3617 a[href="/shop-1"]');
   if (kits) kits.setAttribute("href", "/emmaus-engage");
-  Array.prototype.forEach.call(document.querySelectorAll('a[href="/shop"]'), function (a) {
-    a.setAttribute("href", "/shop-1");
-  });
 });
 })(); } catch (e) { console.warn("[emmaus] feature 'links' failed", e); }
 
@@ -271,23 +277,33 @@ EMM.ready(function () {
 
 /* ===== feature: footer ===== */
 if (!window.EMM_STOP) try { (function () {
+// Footer: name + tagline (her words from the homepage), three link columns, copyright and "Back to top".
 EMM.ready(function () {
   var s = EMM.section("6ad51228786ca512845c2e2b");
   if (!s) return;
   var name = EMM.text(EMM.block(s, "2a848c0dcc0389f3d2e9")) || "Emmaus Connection Co";
-  var links = [
-    ["/emmaus-engage", "Activity kits"],
-    ["/emmaus-at-home", "Family resources"],
-    ["/services-store", "Services"],
-    ["/blogsinglecolumnre", "Resources"],
-    ["/about", "About"],
-    ["/contact", "Contact"]
-  ];
+  var col = function (title, links) {
+    return EMM.h("div", { class: "emm-footer__col" }, [
+      EMM.h("p", { class: "emm-footer__heading", text: title }),
+      EMM.h("ul", { class: "emm-footer__list" }, links.map(function (l) {
+        return EMM.h("li", {}, [EMM.h("a", { href: l[0], text: l[1] })]);
+      }))
+    ]);
+  };
   EMM.replaceGrid(s, EMM.h("div", { class: "emm-footer" }, [
-    EMM.h("div", { class: "emm-footer__brand", text: name }),
-    EMM.h("nav", { class: "emm-footer__nav", "aria-label": "Footer" },
-      links.map(function (l) { return EMM.h("a", { href: l[0], text: l[1] }); })),
-    EMM.h("p", { class: "emm-footer__legal", text: "© " + new Date().getFullYear() + " Emmaus Connection Co." })
+    EMM.h("div", { class: "emm-footer__top" }, [
+      EMM.h("div", { class: "emm-footer__brand" }, [
+        EMM.h("p", { class: "emm-footer__name", text: name }),
+        EMM.h("p", { class: "emm-footer__tagline", text: "Thoughtful activities and compassionate resources that inspire connection at every stage of aging." })
+      ]),
+      col("Shop", [["/emmaus-engage", "Activity kits"], ["/emmaus-at-home", "Family resources"], [EMM.navHref("Shop", "/shop-1"), "Shop all"]]),
+      col("Support", [["/services-store", "Services for families"], ["/contact", "Contact"]]),
+      col("Learn", [[EMM.navHref("Resources", "/blogsinglecolumnre"), "Resources"], ["/about", "About"]])
+    ]),
+    EMM.h("div", { class: "emm-footer__bottom" }, [
+      EMM.h("p", { class: "emm-footer__legal", text: "© " + new Date().getFullYear() + " Emmaus Connection Co. All rights reserved." }),
+      EMM.h("a", { href: "#", class: "emm-footer__totop" }, ["Back to top ", EMM.h("span", { "aria-hidden": "true", text: "↑" })])
+    ])
   ]));
 });
 })(); } catch (e) { console.warn("[emmaus] feature 'footer' failed", e); }
