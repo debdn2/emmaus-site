@@ -4,7 +4,7 @@
  * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-window.EMM_BUILD = "86ab5ff0fc";
+window.EMM_BUILD = "37cc373d6f";
 window.EMM_STOP = false;
 window.EMM_FEATURES = ["base", "nav", "nav-home", "header", "links", "home-hero", "home-paths", "home-story", "shop-cards", "services", "faq", "store-head", "store-grid", "store-categories", "store-hover", "about-intro", "product-page", "blog-grid", "contact-layout", "form-sections", "compact-forms", "waves", "motion", "headings", "footer", "titles", "alt-text", "focus"];
 
@@ -215,7 +215,7 @@ EMM.ready(function () {
   if (!img) return;
   var base = (img.getAttribute("data-src") || img.getAttribute("data-image") || img.currentSrc || img.src || "").split("?")[0];
   if (!base) return;
-  var full = base + "?format=2500w";
+  var full = base + "?format=2500w&emm=full"; // own address, so an older cached small copy is not reused
   var pre = new Image();
   pre.onload = function () {
     img.setAttribute("data-load", "false"); // stop Squarespace swapping it back to a smaller size

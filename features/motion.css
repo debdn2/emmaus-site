@@ -1,8 +1,12 @@
-/* Gentle motion: each page fades in as it opens; content further down eases up as it scrolls into view;
+/* Gentle motion: each page breezes in as it opens; content further down eases up as it scrolls into view;
    photos show a soft shimmer while loading. Off for anyone whose device asks for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes emm-page-in { from { opacity: 0; } to { opacity: 1; } }
-  #page { animation: emm-page-in 0.45s ease-out both; }
+  /* Every page "breezes" in like the Resources page: each section's content drifts up softly,
+     one after another. (The menu bar stays put so it's usable at once.) */
+  @keyframes emm-breeze { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  #page section.page-section > .content-wrapper { animation: emm-breeze 0.9s cubic-bezier(0.2, 0.65, 0.3, 1) both; }
+  #page section.page-section:nth-of-type(2) > .content-wrapper { animation-delay: 0.12s; }
+  #page section.page-section:nth-of-type(3) > .content-wrapper { animation-delay: 0.24s; }
 
   .emm-reveal {
     opacity: 0;

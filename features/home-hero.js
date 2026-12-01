@@ -5,7 +5,7 @@ EMM.ready(function () {
   if (!img) return;
   var base = (img.getAttribute("data-src") || img.getAttribute("data-image") || img.currentSrc || img.src || "").split("?")[0];
   if (!base) return;
-  var full = base + "?format=2500w";
+  var full = base + "?format=2500w&emm=full"; // own address, so an older cached small copy is not reused
   var pre = new Image();
   pre.onload = function () {
     img.setAttribute("data-load", "false"); // stop Squarespace swapping it back to a smaller size

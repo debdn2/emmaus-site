@@ -28,7 +28,7 @@ put `# ` in front of that line and run `scripts/promote.sh "..."` to switch just
 - Contact page: the form now sits right under the intro, with the photo filling the space beside it, so there's no empty gap. [contact-layout]
 - Tightened the form sections at the bottom of Services and About: less empty space, a smaller heading, lined up with the form. [form-sections]
 - Made the forms (Services, About, Contact) more compact: smaller gaps between fields, a shorter message box and a normal-sized Submit button. [compact-forms]
-- Pages fade in gently as they open, content eases in as you scroll, and photos show a soft placeholder while they load (switched off for anyone whose device asks for less motion). [motion]
+- Every page now drifts in gently as it opens, like the Resources page, content eases in as you scroll, and photos show a soft placeholder while they load (switched off for anyone whose device asks for less motion). [motion]
 - Added gentle wavy breaks between sections on every page, like the one on the About page. [waves]
 - Fixed the big gap in "Questions? Let's talk." on the Contact page. [headings]
 - Gave every page a proper footer: dark green with the name and tagline, three columns of links (Shop, Support, Learn), and a copyright line with "Back to top" (this also removed "Made with Squarespace" and the icons that linked to Squarespace's own social accounts).; on phones it's compact, with the links in a couple of lines. [footer]
