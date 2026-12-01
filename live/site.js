@@ -1,12 +1,12 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
+ * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, services-nav, service-pages, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, digital-label, clean-prices, readable-text, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-window.EMM_BUILD = "4031efc4d8";
+window.EMM_BUILD = "d0e5b61816";
 window.EMM_STOP = false;
-window.EMM_FEATURES = ["base", "nav", "nav-home", "header", "links", "home-hero", "home-paths", "home-story", "shop-cards", "services", "faq", "store-head", "store-grid", "store-categories", "store-hover", "about-intro", "product-page", "blog-grid", "contact-layout", "form-sections", "compact-forms", "waves", "motion", "headings", "footer", "titles", "alt-text", "focus"];
+window.EMM_FEATURES = ["base", "nav", "nav-home", "header", "links", "home-hero", "home-paths", "home-story", "shop-cards", "services", "services-nav", "service-pages", "faq", "store-head", "store-grid", "store-categories", "store-hover", "about-intro", "product-page", "digital-label", "clean-prices", "readable-text", "blog-grid", "contact-layout", "form-sections", "compact-forms", "waves", "motion", "headings", "footer", "titles", "alt-text", "focus"];
 
 /* ===== feature: base ===== */
 if (!window.EMM_STOP) try { (function () {
@@ -276,6 +276,58 @@ EMM.ready(function () {
 });
 })(); } catch (e) { console.warn("[emmaus] feature 'services' failed", e); }
 
+/* ===== feature: services-nav ===== */
+if (!window.EMM_STOP) try { (function () {
+EMM.ready(function () {
+  var hero = document.querySelector(".emm-hero");
+  if (!hero) return;
+  var targets = [
+    ["6b0605b728e10263e2aa32d5", "guidance", "Guidance for families"],
+    ["6b0606e4f5f06f768b312686", "companionship", "Companionship at home"],
+    ["6b05ea3532316b388cfeca41", "questions", "Questions"],
+    ["6ad51228786ca512845c2dda", "get-in-touch", "Get in touch"]
+  ];
+  var links = [];
+  targets.forEach(function (t) {
+    var s = EMM.section(t[0]);
+    if (!s) return;
+    s.id = t[1];
+    links.push(EMM.h("a", { href: "#" + t[1], text: t[2] }));
+  });
+  if (links.length) hero.appendChild(EMM.h("nav", { class: "emm-jump", "aria-label": "On this page" }, links));
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'services-nav' failed", e); }
+
+/* ===== feature: service-pages ===== */
+if (!window.EMM_STOP) try { (function () {
+EMM.ready(function () {
+  if (!document.body.classList.contains("collection-6ad51227786ca512845c2d71") || !document.body.classList.contains("view-item")) return;
+  // Price: "$85.00" -> "$85"; terms like "every month for 3 months" on their own line.
+  var price = document.querySelector(".product-meta .product-price");
+  if (price) {
+    var m = EMM.text(price).match(/^(\$[\d,]+)(?:\.00)?(\.\d\d)?\s*(.*)$/);
+    if (m) {
+      price.textContent = m[1] + (m[2] || "");
+      if (m[3]) price.appendChild(EMM.h("span", { class: "emm-price-terms", text: m[3] }));
+    }
+  }
+  // Photo: every service has two images, a picture of its text first and a real photo second.
+  var gallery = document.querySelector(".product-gallery");
+  if (!gallery) return;
+  var imgs = gallery.querySelectorAll(".product-gallery-slides img");
+  if (imgs.length < 2) return;
+  var photo = imgs[imgs.length - 1];
+  var src = (photo.getAttribute("data-src") || photo.getAttribute("data-image") || photo.currentSrc || photo.src || "").split("?")[0];
+  if (!src) return;
+  var title = EMM.text(document.querySelector(".product-meta .product-title"));
+  var fig = EMM.h("figure", { class: "emm-service-photo" }, [
+    EMM.h("img", { src: src + "?format=1000w", alt: title, decoding: "async" })
+  ]);
+  gallery.parentNode.insertBefore(fig, gallery);
+  gallery.classList.add("emm-replaced");
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'service-pages' failed", e); }
+
 /* ===== feature: faq ===== */
 if (!window.EMM_STOP) try { (function () {
 // Services FAQ: rebuild as <details> items (question -> answer). Text comes from her blocks.
@@ -371,6 +423,33 @@ EMM.ready(function () {
   ]));
 });
 })(); } catch (e) { console.warn("[emmaus] feature 'about-intro' failed", e); }
+
+/* ===== feature: digital-label ===== */
+if (!window.EMM_STOP) try { (function () {
+EMM.ready(function () {
+  var b = document.body.classList;
+  if (!b.contains("view-item")) return;
+  if (!b.contains("collection-6ad51226786ca512845c2d1e") && !b.contains("collection-6b01e5e537440f14da8d2ba2")) return; // EngAGE, At Home
+  var price = document.querySelector(".product-meta .product-price");
+  if (!price || document.querySelector(".emm-digital")) return;
+  price.insertAdjacentElement("afterend", EMM.h("p", { class: "emm-digital", text: "Instant PDF download · nothing ships" }));
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'digital-label' failed", e); }
+
+/* ===== feature: clean-prices ===== */
+if (!window.EMM_STOP) try { (function () {
+// Prices as "$12" instead of "$12.00" in store grids and on product pages (cents kept when not zero).
+EMM.ready(function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".product-list-item-price, .view-item .product-meta .product-price"), function (el) {
+    Array.prototype.forEach.call(el.childNodes, function (n) {
+      if (n.nodeType === 3 && /\$[\d,]+\.00\b/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/(\$[\d,]+)\.00\b/g, "$1");
+    });
+    Array.prototype.forEach.call(el.querySelectorAll("*"), function (c) {
+      if (c.children.length === 0 && /\$[\d,]+\.00\b/.test(c.textContent)) c.textContent = c.textContent.replace(/(\$[\d,]+)\.00\b/g, "$1");
+    });
+  });
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'clean-prices' failed", e); }
 
 /* ===== feature: waves ===== */
 if (!window.EMM_STOP) try { (function () {
