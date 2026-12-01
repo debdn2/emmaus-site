@@ -1,0 +1,24 @@
+# What changed on emmausconnectionco.com
+
+One line per change, in plain words. The name in brackets is its line in `features.txt`:
+put `# ` in front of that line and run `scripts/promote.sh "..."` to switch just that change off.
+
+## 2026-12-01
+
+- Cleaned up the menu: removed the duplicate "Services2" page and put Shop first (Shop, Services, Resources, About, Contact) on computers and phones. [nav]
+- Made the header slimmer so every page starts higher. [header]
+- Fixed the About page's "Browse The Kits" button, which went to a "page not found" error. [links]
+- Turned the homepage's two paths into cards you can click anywhere on, each with a clear "Shop activity kits" or "Shop family resources" link that goes to the right store (the photos used to lead to a "page not found" error). [home-paths]
+- Gave the Shop page the same clickable cards, with a short line explaining each collection. [shop-cards]
+- Replaced the Services banner picture with real text, so it's sharp on phones and Google can read it. [services]
+- Removed the duplicate list on the Services page, so each service appears once. [services]
+- Made each service a clean text card with its price, details and button, cheapest first and readable on phones. [services]
+- Renamed the second group of services from "Weekly Companion" to "Companionship at Home". [services]
+- Turned the Services FAQ into a tidy list you tap to open. [faq]
+- Store pages show three products per row on computers, so a whole collection fits with much less scrolling. [store-grid]
+- On product pages, the price and Add To Cart now sit right under the title instead of below the long description. [product-page]
+- Fixed the big gap in "Questions? Let's talk." on the Contact page. [headings]
+- Removed "Made with Squarespace" and the icons that linked to Squarespace's own social accounts, and added simple links to every part of the site in the footer. [footer]
+- Fixed the page names shown in browser tabs ("Store 2", "Services2", and a stray "<br/>" in one blog post title). [titles]
+- Added image descriptions to product and blog photos for people using screen readers. [alt-text]
+- Added a clear outline around whatever is selected for people who move through the site with a keyboard. [focus]
