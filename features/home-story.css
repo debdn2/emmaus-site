@@ -27,3 +27,9 @@ section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-yui_3_17_2_1_17923
   section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-5b48f91afc5e59ce1b66 { grid-area: 3 / 1 / 4 / 2 !important; }
   section[data-section-id="6ad51228786ca512845c2e12"] .fluid-engine > .fe-block-yui_3_17_2_1_1792355904408_8170 { grid-area: 4 / 1 / 5 / 2 !important; }
 }
+section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-yui_3_17_2_1_1792355904408_8170 .sqs-block-button-element {
+  display: inline-flex !important;
+  width: auto !important;
+  padding-left: 2em !important;
+  padding-right: 2em !important;
+}
