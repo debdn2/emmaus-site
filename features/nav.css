@@ -1,9 +1,11 @@
-/* Menu: hide the duplicate "Services2" page and put Shop first:
+/* Menu: hide the duplicate "Services2" page (renamed "servicesforfamilies" on 12-01) and put Shop first:
    Shop, Services, Resources, About, Contact (desktop and phone menus).
    Each page is matched by its old and new address, so renaming /shop-1 -> /shop or
    /blogsinglecolumnre -> /resources in Squarespace keeps this order. */
 .header-nav-item:has(> a[href="/services2"]),
-.header-menu-nav-item:has(a[href="/services2"]) { display: none !important; }
+.header-menu-nav-item:has(a[href="/services2"]),
+.header-nav-item:has(> a[href="/servicesforfamilies"]),
+.header-menu-nav-item:has(a[href="/servicesforfamilies"]) { display: none !important; }
 
 .header-nav-list > .header-nav-item,
 .header-menu-nav-wrapper > .header-menu-nav-item { order: 9; }
