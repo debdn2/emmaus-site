@@ -28,7 +28,7 @@ put `# ` in front of that line and run `scripts/promote.sh "..."` to switch just
 - Slightly larger text where people read the most: blog posts, your story, product and service details, and FAQ answers. [readable-text]
 - Resources page: every post photo is now the same size, so posts line up neatly side by side. [blog-grid]
 - About page: your photo now sits at the top beside "Hi, I'm Laura", with your name and credentials under it, and stays in view as people read your story. [about-intro]
-- On product pages, the price and Add To Cart now sit right under the title instead of below the long description, and the picture lines up with the title and stays in view while people read. [product-page]
+- On product pages, the price and Add To Cart now sit right under the title instead of below the long description, and the picture lines up with the title instead of floating lower down. [product-page]
 - Prices show as $12 instead of $12.00 across the shop. [clean-prices]
 - Contact page: the form now sits right under the intro, with the photo filling the space beside it, so there's no empty gap. [contact-layout]
 - Tightened the form sections at the bottom of Services and About: less empty space, a smaller heading, lined up with the form. [form-sections]

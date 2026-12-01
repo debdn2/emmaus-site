@@ -1,10 +1,5 @@
 /* Product pages: price and Add To Cart sit right under the title; the long description follows. */
 .view-item.collection-type-products .product-meta > .product-description { order: 10; }
 .view-item.collection-type-products .product-meta > .product-add-to-cart { margin-bottom: 28px; }
-/* The picture lines up with the title (Squarespace centred it against long descriptions, leaving a gap
-   above it), and on computers it stays in view while people read the description. */
+/* The picture lines up with the title (Squarespace centred it against long descriptions, leaving a gap above it). */
 .view-item.collection-type-products .product-content-wrapper { align-items: flex-start !important; }
-@media (min-width: 768px) {
-  .view-item.collection-type-products .product-gallery,
-  .view-item.collection-type-products .emm-service-photo { position: sticky; top: 110px; align-self: flex-start; }
-}
