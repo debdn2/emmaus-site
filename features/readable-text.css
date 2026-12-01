@@ -1,0 +1,10 @@
+/* Easier reading where people read the most: blog posts, Laura's story, product and service details,
+   and FAQ answers are a little larger with more line spacing. */
+.view-item.collection-type-blog-masonry .blog-item-content p,
+.view-item.collection-type-blog-masonry .blog-item-content li { font-size: 1.125rem !important; line-height: 1.75 !important; }
+.emm-about__story { font-size: 1.125rem; line-height: 1.75; }
+.view-item.collection-type-products .product-description p,
+.view-item.collection-type-products .product-description li { font-size: 1.0625rem !important; line-height: 1.7 !important; }
+.emm-faq__answer { font-size: 1.0625rem; }
+section[data-section-id="6b0605b728e10263e2aa32d5"] .product-excerpt,
+section[data-section-id="6b0606e4f5f06f768b312686"] .product-excerpt { font-size: 1.0625rem !important; }

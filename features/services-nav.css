@@ -1,0 +1,16 @@
+/* Services page: jump links under the banner, for a long page. */
+.emm-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+.emm-jump a {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid hsl(var(--darkAccent-hsl));
+  border-radius: 999px;
+  color: hsl(var(--darkAccent-hsl)) !important;
+  text-decoration: none !important;
+  font-family: var(--body-font-font-family), Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.emm-jump a:hover { background: hsl(var(--darkAccent-hsl)); color: hsl(var(--white-hsl)) !important; }
+#guidance, #companionship, #questions, #get-in-touch { scroll-margin-top: 110px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

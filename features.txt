@@ -12,6 +12,8 @@ home-paths
 home-story
 shop-cards
 services
+services-nav
+service-pages
 faq
 store-head
 store-grid
@@ -19,6 +21,8 @@ store-categories
 store-hover
 about-intro
 product-page
+digital-label
+readable-text
 blog-grid
 contact-layout
 form-sections

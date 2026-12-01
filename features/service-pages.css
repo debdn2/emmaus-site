@@ -1,0 +1,8 @@
+/* Service pages (Clarity Call, Weekly Companion...): lead with the real photo instead of a picture of the
+   words that are already beside it, no quantity box (one booking at a time), price as "$85". */
+.view-item.collection-6ad51227786ca512845c2d71 .product-gallery { animation: emm-hold 2s step-end both; }
+.view-item.collection-6ad51227786ca512845c2d71 .product-gallery.emm-replaced { display: none !important; }
+.view-item.collection-6ad51227786ca512845c2d71 .product-quantity-input { display: none !important; }
+.emm-service-photo { margin: 0; aspect-ratio: 4 / 5; max-height: 640px; overflow: hidden; border-radius: 6px; background: hsl(var(--lightAccent-hsl)); }
+.emm-service-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.view-item .emm-price-terms { display: block; margin-top: 0.3em; font-family: var(--body-font-font-family), Georgia, serif; font-size: 1rem; }

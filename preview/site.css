@@ -1,10 +1,10 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
+ * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, services-nav, service-pages, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, digital-label, readable-text, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "4031efc4d8"; }
+:root { --emm-build: "47d7a27357"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -388,6 +388,34 @@ section[data-section-id="6b0606e4f5f06f768b312686"] .product-purchase-controls-w
   color: hsl(var(--black-hsl));
 }
 
+/* ===== feature: services-nav ===== */
+/* Services page: jump links under the banner, for a long page. */
+.emm-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+.emm-jump a {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid hsl(var(--darkAccent-hsl));
+  border-radius: 999px;
+  color: hsl(var(--darkAccent-hsl)) !important;
+  text-decoration: none !important;
+  font-family: var(--body-font-font-family), Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.emm-jump a:hover { background: hsl(var(--darkAccent-hsl)); color: hsl(var(--white-hsl)) !important; }
+#guidance, #companionship, #questions, #get-in-touch { scroll-margin-top: 110px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* ===== feature: service-pages ===== */
+/* Service pages (Clarity Call, Weekly Companion...): lead with the real photo instead of a picture of the
+   words that are already beside it, no quantity box (one booking at a time), price as "$85". */
+.view-item.collection-6ad51227786ca512845c2d71 .product-gallery { animation: emm-hold 2s step-end both; }
+.view-item.collection-6ad51227786ca512845c2d71 .product-gallery.emm-replaced { display: none !important; }
+.view-item.collection-6ad51227786ca512845c2d71 .product-quantity-input { display: none !important; }
+.emm-service-photo { margin: 0; aspect-ratio: 4 / 5; max-height: 640px; overflow: hidden; border-radius: 6px; background: hsl(var(--lightAccent-hsl)); }
+.emm-service-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.view-item .emm-price-terms { display: block; margin-top: 0.3em; font-family: var(--body-font-font-family), Georgia, serif; font-size: 1rem; }
+
 /* ===== feature: faq ===== */
 /* Services FAQ: a tap-to-open list in place of a grid of numbers, questions and answers. */
 section[data-section-id="6b05ea3532316b388cfeca41"] .fluid-engine { animation: emm-hold 2.5s step-end both; }
@@ -547,6 +575,22 @@ section[data-section-id="6ad51228786ca512845c2dee"].emm-built .content-wrapper {
 /* Product pages: price and Add To Cart sit right under the title; the long description follows. */
 .view-item.collection-type-products .product-meta > .product-description { order: 10; }
 .view-item.collection-type-products .product-meta > .product-add-to-cart { margin-bottom: 28px; }
+
+/* ===== feature: digital-label ===== */
+/* Printable products: "Instant PDF download" under the price, so families know nothing ships. */
+.emm-digital { margin: 0.4em 0 0; font-family: var(--body-font-font-family), Georgia, serif; font-size: 0.95rem; letter-spacing: 0.02em; opacity: 0.85; }
+
+/* ===== feature: readable-text ===== */
+/* Easier reading where people read the most: blog posts, Laura's story, product and service details,
+   and FAQ answers are a little larger with more line spacing. */
+.view-item.collection-type-blog-masonry .blog-item-content p,
+.view-item.collection-type-blog-masonry .blog-item-content li { font-size: 1.125rem !important; line-height: 1.75 !important; }
+.emm-about__story { font-size: 1.125rem; line-height: 1.75; }
+.view-item.collection-type-products .product-description p,
+.view-item.collection-type-products .product-description li { font-size: 1.0625rem !important; line-height: 1.7 !important; }
+.emm-faq__answer { font-size: 1.0625rem; }
+section[data-section-id="6b0605b728e10263e2aa32d5"] .product-excerpt,
+section[data-section-id="6b0606e4f5f06f768b312686"] .product-excerpt { font-size: 1.0625rem !important; }
 
 /* ===== feature: blog-grid ===== */
 /* Resources (blog list): Squarespace's "masonry" layout stacks posts by each photo's own height, so the
