@@ -44,6 +44,7 @@ EMM.ready(function () {
     wrap.setAttribute("aria-hidden", "true");
     wrap.appendChild(svg);
     s.classList.add("emm-wave-host");
+    next.classList.add("emm-wave-next");
     s.appendChild(wrap);
   }
 });
