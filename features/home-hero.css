@@ -1,0 +1,29 @@
+/* Homepage hero: the dark box hugs the words and "Explore Resources" sits right under the line of text,
+   instead of a tall box with the button far below. Same photo, words and button. */
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine {
+  grid-template-columns: minmax(16px, 1fr) minmax(0, 860px) minmax(16px, 1fr) !important;
+  grid-template-rows: auto auto auto !important;
+  align-content: center !important;
+  row-gap: 0 !important;
+}
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-yui_3_17_2_1_1794951086575_4847 { grid-area: 1 / 2 / 4 / 3 !important; z-index: 0 !important; }
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-f8cafecdae463f7afbb8 {
+  grid-area: 1 / 2 / 2 / 3 !important;
+  z-index: 1 !important;
+  padding: clamp(28px, 4vw, 48px) clamp(16px, 4vw, 48px) 0 !important;
+}
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-7a2db7907fe8dfa1ef86 {
+  grid-area: 2 / 2 / 3 / 3 !important;
+  z-index: 1 !important;
+  padding: 10px clamp(16px, 5vw, 72px) 0 !important;
+}
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-d35fd2b29192bb33deae {
+  grid-area: 3 / 2 / 4 / 3 !important;
+  z-index: 1 !important;
+  padding: 22px 16px clamp(28px, 4vw, 44px) !important;
+}
+section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-d35fd2b29192bb33deae .sqs-block-button-element {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  padding: 14px 36px !important;
+}

@@ -70,3 +70,20 @@ section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .content-wrapper {
 @media (max-width: 520px) {
   .emm-footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Phones: a compact footer. Name and tagline, then every link flowing in a couple of lines
+   (no column headings), then copyright and "Back to top" on one line. */
+@media (max-width: 767px) {
+  section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .content-wrapper {
+    padding-top: 32px !important;
+    padding-bottom: 16px !important;
+  }
+  .emm-footer__top { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .emm-footer__brand { flex: 0 0 100%; margin-bottom: 12px; }
+  .emm-footer__name { margin-bottom: 0.3em; font-size: 1.4rem; white-space: normal; }
+  .emm-footer__tagline { font-size: 0.9rem; line-height: 1.5; }
+  .emm-footer__col, .emm-footer__list { display: contents; }
+  .emm-footer__heading { display: none; }
+  .emm-footer__list li { display: block; font-size: 0.95rem; }
+  .emm-footer__bottom { flex-wrap: nowrap; margin-top: 18px; padding-top: 12px; font-size: 0.78rem; }
+}

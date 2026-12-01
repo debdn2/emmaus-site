@@ -1,0 +1,14 @@
+/* Wavy breaks between sections, like the one on the About page: where two sections of different
+   colours meet, a gentle wave in the next section's colour, with a thin dark line along it. */
+.emm-wave-host { position: relative !important; }
+.emm-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(14px, 2.2vw, 34px);
+  z-index: 2;
+  pointer-events: none;
+  line-height: 0;
+}
+.emm-wave svg { display: block; width: 100%; height: 100%; }

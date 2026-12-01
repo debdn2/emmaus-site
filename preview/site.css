@@ -1,10 +1,10 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, nav-home, header, links, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, headings, footer, titles, alt-text, focus
+ * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "d3e62c55f6"; }
+:root { --emm-build: "209806c954"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -151,6 +151,37 @@ html.emm-nav-ready .header-display-desktop .header-nav-list { animation: none; }
     padding-top: 14px !important;
     padding-bottom: 14px !important;
   }
+}
+
+/* ===== feature: home-hero ===== */
+/* Homepage hero: the dark box hugs the words and "Explore Resources" sits right under the line of text,
+   instead of a tall box with the button far below. Same photo, words and button. */
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine {
+  grid-template-columns: minmax(16px, 1fr) minmax(0, 860px) minmax(16px, 1fr) !important;
+  grid-template-rows: auto auto auto !important;
+  align-content: center !important;
+  row-gap: 0 !important;
+}
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-yui_3_17_2_1_1794951086575_4847 { grid-area: 1 / 2 / 4 / 3 !important; z-index: 0 !important; }
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-f8cafecdae463f7afbb8 {
+  grid-area: 1 / 2 / 2 / 3 !important;
+  z-index: 1 !important;
+  padding: clamp(28px, 4vw, 48px) clamp(16px, 4vw, 48px) 0 !important;
+}
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-7a2db7907fe8dfa1ef86 {
+  grid-area: 2 / 2 / 3 / 3 !important;
+  z-index: 1 !important;
+  padding: 10px clamp(16px, 5vw, 72px) 0 !important;
+}
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-d35fd2b29192bb33deae {
+  grid-area: 3 / 2 / 4 / 3 !important;
+  z-index: 1 !important;
+  padding: 22px 16px clamp(28px, 4vw, 44px) !important;
+}
+section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-d35fd2b29192bb33deae .sqs-block-button-element {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  padding: 14px 36px !important;
 }
 
 /* ===== feature: home-paths ===== */
@@ -599,6 +630,22 @@ form.react-form-contents .form-submit-button {
   line-height: 1.2 !important;
 }
 
+/* ===== feature: waves ===== */
+/* Wavy breaks between sections, like the one on the About page: where two sections of different
+   colours meet, a gentle wave in the next section's colour, with a thin dark line along it. */
+.emm-wave-host { position: relative !important; }
+.emm-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(14px, 2.2vw, 34px);
+  z-index: 2;
+  pointer-events: none;
+  line-height: 0;
+}
+.emm-wave svg { display: block; width: 100%; height: 100%; }
+
 /* ===== feature: headings ===== */
 /* Headings ignore stray typed spaces (e.g. the big gap in "Questions?        Let's talk."). */
 .sqs-html-content h1, .sqs-html-content h2, .sqs-html-content h3, .sqs-html-content h4 { white-space: normal !important; }
@@ -675,6 +722,23 @@ section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .content-wrapper {
 }
 @media (max-width: 520px) {
   .emm-footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Phones: a compact footer. Name and tagline, then every link flowing in a couple of lines
+   (no column headings), then copyright and "Back to top" on one line. */
+@media (max-width: 767px) {
+  section[data-section-id="6ad51228786ca512845c2e2b"].emm-built .content-wrapper {
+    padding-top: 32px !important;
+    padding-bottom: 16px !important;
+  }
+  .emm-footer__top { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .emm-footer__brand { flex: 0 0 100%; margin-bottom: 12px; }
+  .emm-footer__name { margin-bottom: 0.3em; font-size: 1.4rem; white-space: normal; }
+  .emm-footer__tagline { font-size: 0.9rem; line-height: 1.5; }
+  .emm-footer__col, .emm-footer__list { display: contents; }
+  .emm-footer__heading { display: none; }
+  .emm-footer__list li { display: block; font-size: 0.95rem; }
+  .emm-footer__bottom { flex-wrap: nowrap; margin-top: 18px; padding-top: 12px; font-size: 0.78rem; }
 }
 
 /* ===== feature: focus ===== */
