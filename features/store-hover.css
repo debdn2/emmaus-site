@@ -1,0 +1,5 @@
+/* Store pages: keep each product's main photo in place when the mouse passes over it, instead of
+   swapping to a different picture. */
+.product-list-item .grid-image-hover { display: none !important; }
+.product-list-item:hover .grid-image-cover,
+.product-list-item:focus-within .grid-image-cover { opacity: 1 !important; }

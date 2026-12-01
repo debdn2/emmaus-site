@@ -1,10 +1,10 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, header, links, home-paths, shop-cards, services, faq, store-grid, product-page, blog-grid, contact-layout, headings, footer, titles, alt-text, focus
+ * On:  base, nav, header, links, home-paths, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "9ab094bbf7"; }
+:root { --emm-build: "cba1c61de4"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -324,15 +324,44 @@ section[data-section-id="6b05ea3532316b388cfeca41"].emm-built .content-wrapper {
 .emm-faq__note p { margin: 0; white-space: normal !important; }
 
 /* ===== feature: store-grid ===== */
-/* Store pages (activity kits, family resources): three products per row on computers instead of two
-   very large ones, so a collection fits in far less scrolling. */
+/* Store pages (activity kits, family resources, their categories): on computers, up to three products per
+   row instead of two very large ones; a category with only one or two products sits centred instead of
+   leaving an empty column. */
 @media (min-width: 1024px) {
   .collection-type-products.view-list .product-list-layout-container {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 400px)) !important;
+    justify-content: center !important;
     column-gap: 32px !important;
     row-gap: 56px !important;
   }
 }
+
+/* ===== feature: store-categories ===== */
+/* Store categories: on a category page Squarespace hides the category's own name on computers, leaving
+   just "All /". Show it after the slash ("All / Activity Kit"), and capitalise category names everywhere. */
+.collection-type-products .product-list-header {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.4em;
+}
+.collection-type-products .product-list-header .nested-category-title {
+  display: inline-block !important;
+  margin: 0 !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+  text-transform: capitalize;
+}
+.collection-type-products .product-list-category-link,
+.collection-type-products .nested-category-tree-wrapper a { text-transform: capitalize; }
+
+/* ===== feature: store-hover ===== */
+/* Store pages: keep each product's main photo in place when the mouse passes over it, instead of
+   swapping to a different picture. */
+.product-list-item .grid-image-hover { display: none !important; }
+.product-list-item:hover .grid-image-cover,
+.product-list-item:focus-within .grid-image-cover { opacity: 1 !important; }
 
 /* ===== feature: product-page ===== */
 /* Product pages: price and Add To Cart sit right under the title; the long description follows. */

@@ -11,6 +11,8 @@ shop-cards
 services
 faq
 store-grid
+store-categories
+store-hover
 product-page
 blog-grid
 contact-layout

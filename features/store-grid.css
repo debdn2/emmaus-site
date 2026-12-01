@@ -1,8 +1,10 @@
-/* Store pages (activity kits, family resources): three products per row on computers instead of two
-   very large ones, so a collection fits in far less scrolling. */
+/* Store pages (activity kits, family resources, their categories): on computers, up to three products per
+   row instead of two very large ones; a category with only one or two products sits centred instead of
+   leaving an empty column. */
 @media (min-width: 1024px) {
   .collection-type-products.view-list .product-list-layout-container {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 400px)) !important;
+    justify-content: center !important;
     column-gap: 32px !important;
     row-gap: 56px !important;
   }
