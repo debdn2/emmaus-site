@@ -1,10 +1,10 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, headings, footer, titles, alt-text, focus
+ * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "1347a99922"; }
+:root { --emm-build: "5dbdd3c0f7"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -157,7 +157,7 @@ html.emm-nav-ready .header-display-desktop .header-nav-list { animation: none; }
 /* Homepage hero: the dark box hugs the words and "Explore Resources" sits right under the line of text,
    instead of a tall box with the button far below. Same photo, words and button. */
 section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine {
-  grid-template-columns: minmax(16px, 1fr) minmax(0, 860px) minmax(16px, 1fr) !important;
+  grid-template-columns: minmax(16px, 1fr) minmax(0, 780px) minmax(16px, 1fr) !important;
   grid-template-rows: auto auto auto !important;
   align-content: center !important;
   row-gap: 0 !important;
@@ -178,7 +178,7 @@ section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-7a
 section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-d35fd2b29192bb33deae {
   grid-area: 3 / 2 / 4 / 3 !important;
   z-index: 1 !important;
-  padding: 18px 16px clamp(28px, 3.5vw, 40px) !important;
+  padding: 14px 16px clamp(26px, 3vw, 36px) !important;
 }
 section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-d35fd2b29192bb33deae .sqs-block-button-element {
   flex: 0 0 auto !important;
@@ -191,7 +191,9 @@ section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-d35fd2b29192bb33de
 }
 /* No extra space under the line of text: the button sits right below it. */
 section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-7a2db7907fe8dfa1ef86 { height: auto !important; min-height: 0 !important; }
-section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-7a2db7907fe8dfa1ef86 .sqs-html-content > :last-child { margin-bottom: 0 !important; }
+section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-7a2db7907fe8dfa1ef86 .sqs-html-content > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-7a2db7907fe8dfa1ef86 .sqs-html-content > p:empty,
+section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-7a2db7907fe8dfa1ef86 .sqs-html-content > p:has(> br:only-child) { display: none !important; }
 
 /* ===== feature: home-paths ===== */
 /* Homepage "two paths" section: hold the original grid until the cards are built. */
@@ -700,6 +702,37 @@ form.react-form-contents .form-submit-button {
    and a little matching space at the top of the section after it. */
 .emm-wave-host { padding-bottom: clamp(14px, 2.2vw, 34px) !important; }
 .emm-wave-next { padding-top: clamp(10px, 1.6vw, 24px) !important; }
+
+/* ===== feature: motion ===== */
+/* Gentle motion: each page breezes in as it opens; content further down eases up as it scrolls into view;
+   photos show a soft shimmer while loading. Off for anyone whose device asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Every page "breezes" in like the Resources page: each section's content drifts up softly,
+     one after another. (The menu bar stays put so it's usable at once.) */
+  @keyframes emm-breeze { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  #page section.page-section > .content-wrapper { animation: emm-breeze 0.9s cubic-bezier(0.2, 0.65, 0.3, 1) both; }
+  #page section.page-section:nth-of-type(2) > .content-wrapper { animation-delay: 0.12s; }
+  #page section.page-section:nth-of-type(3) > .content-wrapper { animation-delay: 0.24s; }
+
+  .emm-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition-delay: var(--emm-delay, 0s);
+  }
+  .emm-reveal.emm-in { opacity: 1; transform: none; }
+
+  @keyframes emm-shimmer { from { background-position: -600px 0; } to { background-position: 600px 0; } }
+  .product-list-item:not(.is-loaded) .product-list-image-wrapper,
+  .emm-card__media:not(.emm-loaded),
+  .emm-about__photo:not(.emm-loaded) {
+    background-color: hsl(var(--lightAccent-hsl));
+    background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0) 100%);
+    background-size: 1200px 100%;
+    background-repeat: no-repeat;
+    animation: emm-shimmer 1.4s linear infinite;
+  }
+}
 
 /* ===== feature: headings ===== */
 /* Headings ignore stray typed spaces (e.g. the big gap in "Questions?        Let's talk."). */
