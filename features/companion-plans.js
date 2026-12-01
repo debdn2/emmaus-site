@@ -54,8 +54,7 @@ EMM.ready(function () {
         option(BASE + p.three, "3 months", monthly, 3),
         EMM.h("p", { class: "emm-plans__note", text: LOCK })
       ]);
-      var controls = details.querySelector(".product-purchase-controls-wrapper");
-      details.insertBefore(box, controls || null);
+      price.insertAdjacentElement("afterend", box); // right under the price, before the description
       fetchMonthly(p.six).then(function (six) {
         if (!six) return;
         var save = Math.round((1 - six / monthly) * 100);

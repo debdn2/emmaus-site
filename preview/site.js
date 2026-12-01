@@ -4,7 +4,7 @@
  * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, services-nav, service-pages, companion-plans, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, digital-label, clean-prices, readable-text, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-window.EMM_BUILD = "e4cfd7548c";
+window.EMM_BUILD = "c0eec203e6";
 window.EMM_STOP = false;
 window.EMM_FEATURES = ["base", "nav", "nav-home", "header", "links", "home-hero", "home-paths", "home-story", "shop-cards", "services", "services-nav", "service-pages", "companion-plans", "faq", "store-head", "store-grid", "store-categories", "store-hover", "about-intro", "product-page", "digital-label", "clean-prices", "readable-text", "blog-grid", "contact-layout", "form-sections", "compact-forms", "waves", "motion", "headings", "footer", "titles", "alt-text", "focus"];
 
@@ -389,8 +389,7 @@ EMM.ready(function () {
         option(BASE + p.three, "3 months", monthly, 3),
         EMM.h("p", { class: "emm-plans__note", text: LOCK })
       ]);
-      var controls = details.querySelector(".product-purchase-controls-wrapper");
-      details.insertBefore(box, controls || null);
+      price.insertAdjacentElement("afterend", box); // right under the price, before the description
       fetchMonthly(p.six).then(function (six) {
         if (!six) return;
         var save = Math.round((1 - six / monthly) * 100);
