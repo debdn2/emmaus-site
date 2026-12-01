@@ -4,20 +4,23 @@
 .header-menu-nav-item:has(a[href="/services2"]) { display: none !important; }
 
 .header-nav-list > .header-nav-item,
-.header-menu-nav-folder-content > .header-menu-nav-item { order: 9; }
+.header-menu-nav-wrapper > .header-menu-nav-item { order: 9; }
 
 .header-nav-list > .header-nav-item:has(> a[href="/shop-1"]),
-.header-menu-nav-folder-content > .header-menu-nav-item:has(a[href="/shop-1"]) { order: 1; }
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/shop-1"]) { order: 1; }
 .header-nav-list > .header-nav-item:has(> a[href="/services-store"]),
-.header-menu-nav-folder-content > .header-menu-nav-item:has(a[href="/services-store"]) { order: 2; }
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/services-store"]) { order: 2; }
 .header-nav-list > .header-nav-item:has(> a[href="/blogsinglecolumnre"]),
-.header-menu-nav-folder-content > .header-menu-nav-item:has(a[href="/blogsinglecolumnre"]) { order: 3; }
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/blogsinglecolumnre"]) { order: 3; }
 .header-nav-list > .header-nav-item:has(> a[href="/about"]),
-.header-menu-nav-folder-content > .header-menu-nav-item:has(a[href="/about"]) { order: 4; }
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/about"]) { order: 4; }
 .header-nav-list > .header-nav-item:has(> a[href="/contact"]),
-.header-menu-nav-folder-content > .header-menu-nav-item:has(a[href="/contact"]) { order: 5; }
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/contact"]) { order: 5; }
 
 /* Squarespace spaces menu items with a left margin on all but the first one in its own order;
    after reordering, use one even gap instead. */
 .header-nav-list { column-gap: 28.8px; }
 .header-nav-list > .header-nav-item { margin-left: 0 !important; }
+
+/* The phone menu's list is a plain block; make it a column so the order above applies. */
+.header-menu-nav-wrapper { display: flex; flex-direction: column; }
