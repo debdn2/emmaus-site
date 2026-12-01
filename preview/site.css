@@ -4,7 +4,7 @@
  * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "cd1456e9de"; }
+:root { --emm-build: "1347a99922"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -422,7 +422,7 @@ section[data-section-id="6b05ea3532316b388cfeca41"].emm-built .content-wrapper {
 /* Store pages: Emmaus EngAGE and Emmaus At Home open the same way: the store's name and one line about
    it, then the products. (At Home's own title section is replaced by the same heading; EngAGE had none.) */
 section[data-section-id="6b01e5e537440f14da8d2be4"] { animation: emm-hold 2.5s step-end both; }
-html.emm-store-head section[data-section-id="6b01e5e537440f14da8d2be4"] { display: none !important; }
+html.emm-has-store-head section[data-section-id="6b01e5e537440f14da8d2be4"] { display: none !important; }
 .emm-store-head { box-sizing: border-box; max-width: 900px; margin: 0 auto clamp(20px, 3vw, 36px); padding: clamp(8px, 2vw, 24px) 4vw 0; text-align: center; color: hsl(var(--black-hsl)); }
 .emm-store-head__title {
   margin: 0;
@@ -434,7 +434,7 @@ html.emm-store-head section[data-section-id="6b01e5e537440f14da8d2be4"] { displa
 .emm-store-head__sub { margin: 0.5em 0 0; font-family: var(--body-font-font-family), Georgia, serif; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.5; }
 
 /* At Home's old title section held the space under the menu bar; with it gone, give the store that space. */
-html.emm-store-head .collection-6b01e5e537440f14da8d2ba2 section.product-list-section {
+html.emm-has-store-head .collection-6b01e5e537440f14da8d2ba2 section.product-list-section {
   padding-top: calc(var(--emm-header-h, 110px) + 16px) !important;
 }
 /* Squarespace repeats the store's name above the products on phones; the heading above already says it. */

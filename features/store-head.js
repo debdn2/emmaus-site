@@ -26,5 +26,5 @@ EMM.ready(function () {
   };
   setH();
   window.addEventListener("resize", setH);
-  document.documentElement.classList.add("emm-store-head");
+  document.documentElement.classList.add("emm-has-store-head");
 });

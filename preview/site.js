@@ -4,7 +4,7 @@
  * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-window.EMM_BUILD = "cd1456e9de";
+window.EMM_BUILD = "1347a99922";
 window.EMM_STOP = false;
 window.EMM_FEATURES = ["base", "nav", "nav-home", "header", "links", "home-hero", "home-paths", "home-story", "shop-cards", "services", "faq", "store-head", "store-grid", "store-categories", "store-hover", "about-intro", "product-page", "blog-grid", "contact-layout", "form-sections", "compact-forms", "waves", "headings", "footer", "titles", "alt-text", "focus"];
 
@@ -341,7 +341,7 @@ EMM.ready(function () {
   };
   setH();
   window.addEventListener("resize", setH);
-  document.documentElement.classList.add("emm-store-head");
+  document.documentElement.classList.add("emm-has-store-head");
 });
 })(); } catch (e) { console.warn("[emmaus] feature 'store-head' failed", e); }
 
