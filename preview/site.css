@@ -4,7 +4,7 @@
  * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "a3023b9f4e"; }
+:root { --emm-build: "af01b4cd78"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -463,6 +463,10 @@ html.emm-store-head .collection-6b01e5e537440f14da8d2ba2 section.product-list-se
   .collection-type-products.view-list .product-list-layout-container:not(:has(> .product-list-item:nth-child(3))) > .product-list-item:first-child { grid-column: 2 / span 2 !important; }
   .collection-type-products.view-list .product-list-layout-container:not(:has(> .product-list-item:nth-child(2))) > .product-list-item:first-child { grid-column: 3 / span 2 !important; }
 }
+/* Squarespace sizes the store's content box to its contents; make it use the full width. */
+.collection-type-products.view-list .product-list-section .content-wrapper,
+.collection-type-products.view-list .product-list-section .content-wrapper > .content,
+.collection-type-products.view-list .product-list-section .product-list { width: 100% !important; box-sizing: border-box; }
 
 /* ===== feature: store-categories ===== */
 /* Store categories: on a category page Squarespace hides the category's own name on computers, leaving

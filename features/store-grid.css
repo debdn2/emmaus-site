@@ -12,3 +12,7 @@
   .collection-type-products.view-list .product-list-layout-container:not(:has(> .product-list-item:nth-child(3))) > .product-list-item:first-child { grid-column: 2 / span 2 !important; }
   .collection-type-products.view-list .product-list-layout-container:not(:has(> .product-list-item:nth-child(2))) > .product-list-item:first-child { grid-column: 3 / span 2 !important; }
 }
+/* Squarespace sizes the store's content box to its contents; make it use the full width. */
+.collection-type-products.view-list .product-list-section .content-wrapper,
+.collection-type-products.view-list .product-list-section .content-wrapper > .content,
+.collection-type-products.view-list .product-list-section .product-list { width: 100% !important; box-sizing: border-box; }
