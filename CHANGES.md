@@ -21,6 +21,7 @@ put `# ` in front of that line and run `scripts/promote.sh "..."` to switch just
 - Resources page: every post photo is now the same size, so posts line up neatly side by side. [blog-grid]
 - On product pages, the price and Add To Cart now sit right under the title instead of below the long description. [product-page]
 - Contact page: the form now sits right under the intro, with the photo filling the space beside it, so there's no empty gap. [contact-layout]
+- Tightened the form sections at the bottom of Services and About: less empty space, a smaller heading, lined up with the form. [form-sections]
 - Fixed the big gap in "Questions? Let's talk." on the Contact page. [headings]
 - Removed "Made with Squarespace" and the icons that linked to Squarespace's own social accounts, and added simple links to every part of the site in the footer. [footer]
 - Fixed the page names shown in browser tabs ("Store 2", "Services2", and a stray "<br/>" in one blog post title). [titles]

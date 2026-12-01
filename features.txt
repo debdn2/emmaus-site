@@ -16,6 +16,7 @@ store-hover
 product-page
 blog-grid
 contact-layout
+form-sections
 headings
 footer
 titles
