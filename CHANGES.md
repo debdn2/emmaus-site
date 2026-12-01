@@ -20,6 +20,7 @@ put `# ` in front of that line and run `scripts/promote.sh "..."` to switch just
 - Renamed the second group of services from "Weekly Companion" to "Companionship at Home". [services]
 - Services: added jump links under the banner (Guidance for families, Companionship at home, Questions, Get in touch). [services-nav]
 - Service pages (like Clarity Call) now lead with a real photo instead of a picture of the text, show the price as $85, and drop the quantity box. [service-pages]
+- Companionship pricing is clear: "$360 a month" with a 3-month minimum, and a "Choose a plan" box with the 3-month and 6-month (save 10%) options; each plan page says it's billed monthly and links to the other length. [companion-plans]
 - Turned the Services FAQ into a tidy list you tap to open. [faq]
 - Emmaus EngAGE and Emmaus At Home now open the same way: the store's name and one line about it, then the products. [store-head]
 - Store pages show three products per row on computers, so a whole collection fits with much less scrolling, and a category with just one or two products sits centred. [store-grid]

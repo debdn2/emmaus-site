@@ -1,10 +1,10 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, services-nav, service-pages, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, digital-label, clean-prices, readable-text, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
+ * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, services-nav, service-pages, companion-plans, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, digital-label, clean-prices, readable-text, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "5bc1ce00c5"; }
+:root { --emm-build: "e4cfd7548c"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -415,6 +415,42 @@ section[data-section-id="6b0606e4f5f06f768b312686"] .product-purchase-controls-w
 .emm-service-photo { margin: 0; aspect-ratio: 4 / 5; max-height: 640px; overflow: hidden; border-radius: 6px; background: hsl(var(--lightAccent-hsl)); }
 .emm-service-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .view-item .emm-price-terms { display: block; margin-top: 0.3em; font-family: var(--body-font-font-family), Georgia, serif; font-size: 1rem; }
+
+/* ===== feature: companion-plans ===== */
+/* Companionship cards on Services: "$360 a month", a 3-month minimum, and a clear choice between the
+   3-month and 6-month plans (each opens that plan's page). The 6-month option appears once that product exists. */
+.emm-price-per { font-family: var(--body-font-font-family), Georgia, serif; font-size: 1.05rem; }
+.fe-block-0d2f9758899fd356861c .product-purchase-controls-wrapper,
+.fe-block-432165edef321d1a901e .product-purchase-controls-wrapper { display: none !important; }
+.emm-plans { display: grid; gap: 10px; margin-top: 1.1em; }
+.emm-plans__title { margin: 0; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; }
+.emm-plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid hsl(var(--darkAccent-hsl));
+  border-radius: 12px;
+  color: hsl(var(--black-hsl)) !important;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.emm-plan:hover { background: hsl(var(--darkAccent-hsl)); color: hsl(var(--white-hsl)) !important; }
+.emm-plan__name { font-family: var(--heading-font-font-family), Georgia, serif; font-size: 1.15rem; white-space: nowrap; }
+.emm-plan__price { font-size: 0.92rem; line-height: 1.35; text-align: right; }
+.emm-plan__save {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: hsl(var(--accent-hsl));
+  color: hsl(var(--black-hsl));
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+.emm-plans__note, .emm-plan-note { margin: 2px 0 0; font-size: 0.85rem; line-height: 1.45; opacity: 0.85; }
+.emm-plan-note a { color: inherit !important; }
 
 /* ===== feature: faq ===== */
 /* Services FAQ: a tap-to-open list in place of a grid of numbers, questions and answers. */
