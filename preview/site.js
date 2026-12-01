@@ -4,7 +4,7 @@
  * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, services-nav, service-pages, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, digital-label, clean-prices, readable-text, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-window.EMM_BUILD = "d0e5b61816";
+window.EMM_BUILD = "5bc1ce00c5";
 window.EMM_STOP = false;
 window.EMM_FEATURES = ["base", "nav", "nav-home", "header", "links", "home-hero", "home-paths", "home-story", "shop-cards", "services", "services-nav", "service-pages", "faq", "store-head", "store-grid", "store-categories", "store-hover", "about-intro", "product-page", "digital-label", "clean-prices", "readable-text", "blog-grid", "contact-layout", "form-sections", "compact-forms", "waves", "motion", "headings", "footer", "titles", "alt-text", "focus"];
 
@@ -211,15 +211,17 @@ if (!window.EMM_STOP) try { (function () {
 // Homepage "two paths. one purpose.": two whole-card links (photo, title, text, "Shop ..." link)
 // in place of tall photos whose titles and text were not clickable and whose links were broken.
 // Text comes from her blocks, so edits she makes in Squarespace still show up.
+// Photos are swapped from her original layout at her request (12-01): the care-community photo goes with
+// EngAGE, the at-home photo with At Home.
 EMM.ready(function () {
   var s = EMM.section("6ad520781b1f274afeb5ffbe");
   if (!s) return;
   var b = function (id) { return EMM.block(s, id); };
   EMM.cards(s, EMM.text(b("c999bc98083c3b1433bc")) || "two paths. one purpose.", [
-    { img: b("b275114d6eb251791073"), title: b("9987bacaddbcaacf7602"),
+    { img: b("3d8c2e19ab57811041db"), title: b("9987bacaddbcaacf7602"),
       text: [b("c2034775406232d6a097"), b("ab6185ff31bde1693c7f")],
       href: "/emmaus-engage", cta: "Shop activity kits" },
-    { img: b("3d8c2e19ab57811041db"), title: b("b7496461eb92f59c6426"),
+    { img: b("b275114d6eb251791073"), title: b("b7496461eb92f59c6426"),
       text: [b("df197893506a880a4980"), b("cc2d4953b231d344f277")],
       href: "/emmaus-at-home", cta: "Shop family resources" }
   ]);
@@ -229,16 +231,17 @@ EMM.ready(function () {
 /* ===== feature: shop-cards ===== */
 if (!window.EMM_STOP) try { (function () {
 // Shop page: the same whole-card links as the homepage, with a line saying what each collection is.
-// (The descriptions are her own words from the homepage.)
+// (The descriptions are her own words from the homepage. Photos swapped from her original layout at her
+// request, 12-01: the care-community photo with EngAGE, the at-home photo with At Home.)
 EMM.ready(function () {
   var s = EMM.section("6b01eaef3e952c2d3d146413");
   if (!s) return;
   var b = function (id) { return EMM.block(s, id); };
   EMM.cards(s, "Shop", [
-    { img: b("2e9dd64452ad507f6272"), title: b("yui_3_17_2_1_1795551215944_2183"),
+    { img: b("f9362667627602bc269e"), title: b("yui_3_17_2_1_1795551215944_2183"),
       text: "Meaningful engagement for Assisted Living and Memory Care. Activities that inspire connection and purpose.",
       href: "/emmaus-engage", cta: "Shop activity kits" },
-    { img: b("f9362667627602bc269e"), title: b("83e82bde0813bdd560b3"),
+    { img: b("2e9dd64452ad507f6272"), title: b("83e82bde0813bdd560b3"),
       text: "Practical resources and guidance for families navigating aging, dementia, and the challenges of caregiving.",
       href: "/emmaus-at-home", cta: "Shop family resources" }
   ]);
