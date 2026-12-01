@@ -1,8 +1,284 @@
 /*
- * Emmaus Connection Co: site behaviour.
- * Edit preview/site.js, check it with ?preview, then run scripts/promote.sh to copy it to live/.
- * Never edit live/ by hand.
+ * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
+ * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
+ * On:  base, nav, header, links, home-paths, shop-cards, services, faq, store-grid, product-page, headings, footer, titles, alt-text, focus
+ * Off: (none)
  */
-(function () {
-  console.info("[emmaus] " + (window.EMMAUS_CHANNEL || "unknown") + " code loaded");
-})();
+window.EMM_FEATURES = ["base", "nav", "header", "links", "home-paths", "shop-cards", "services", "faq", "store-grid", "product-page", "headings", "footer", "titles", "alt-text", "focus"];
+
+/* ===== feature: base ===== */
+try { (function () {
+// Shared helpers for the other features. Keep "base" first in features.txt.
+var EMM = (window.EMM = window.EMM || {});
+
+// Run fn once the page is parsed; an error in one feature never stops the others.
+EMM.ready = function (fn) {
+  var run = function () {
+    try { fn(); } catch (e) { console.warn("[emmaus] feature step failed", e); }
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+};
+
+EMM.section = function (id) {
+  return document.querySelector('section[data-section-id="' + id + '"]');
+};
+
+EMM.block = function (root, id) {
+  return root ? root.querySelector(".fe-block-" + id) : null;
+};
+
+// Visible text of a block. Squarespace puts <style> tags inside blocks, so drop those first.
+EMM.text = function (el) {
+  if (!el) return "";
+  var c = el.cloneNode(true);
+  Array.prototype.forEach.call(c.querySelectorAll("style, script, noscript, svg"), function (x) {
+    x.parentNode.removeChild(x);
+  });
+  return c.textContent.replace(/\s+/g, " ").trim();
+};
+
+// Inner HTML of a Squarespace text block, without its editor wrappers.
+EMM.html = function (block) {
+  var c = block && block.querySelector(".sqs-html-content");
+  return c ? c.innerHTML : "";
+};
+
+// Small element builder: EMM.h("a", {href: "/x", class: "y"}, [child, "text"])
+EMM.h = function (tag, attrs, kids) {
+  var el = document.createElement(tag);
+  Object.keys(attrs || {}).forEach(function (k) {
+    if (k === "html") el.innerHTML = attrs[k];
+    else if (k === "text") el.textContent = attrs[k];
+    else el.setAttribute(k, attrs[k]);
+  });
+  (kids || []).forEach(function (k) {
+    if (k == null) return;
+    el.appendChild(typeof k === "string" ? document.createTextNode(k) : k);
+  });
+  return el;
+};
+
+// Image from a Squarespace image block, rebuilt as a responsive <img>.
+EMM.image = function (block, alt) {
+  var img = block && block.querySelector("img");
+  if (!img) return null;
+  var src = (img.getAttribute("data-src") || img.getAttribute("data-image") || img.currentSrc || img.src || "").split("?")[0];
+  if (!src) return null;
+  var focal = (img.getAttribute("data-image-focal-point") || "0.5,0.5").split(",");
+  var pos = Math.round(parseFloat(focal[0]) * 100) + "% " + Math.round(parseFloat(focal[1]) * 100) + "%";
+  return EMM.h("img", {
+    src: src + "?format=1000w",
+    srcset: [500, 750, 1000, 1500].map(function (w) { return src + "?format=" + w + "w " + w + "w"; }).join(", "),
+    sizes: "(max-width: 767px) 92vw, 560px",
+    alt: alt || "",
+    loading: "lazy",
+    decoding: "async",
+    style: "object-position:" + pos
+  });
+};
+
+// Put our own markup in place of a section's Fluid Engine grid (the grid is kept, just hidden).
+EMM.replaceGrid = function (section, node) {
+  var grid = section && section.querySelector(".fluid-engine");
+  if (!grid) return false;
+  grid.parentNode.insertBefore(node, grid);
+  grid.classList.add("emm-replaced");
+  section.classList.add("emm-built");
+  return true;
+};
+
+// A heading plus a row of whole-card links, built from blocks already on the page.
+// cards: [{img, title, text: [blocks] | "fallback text", href, cta}]
+EMM.cards = function (section, heading, cards) {
+  if (!section) return false;
+  var ok = cards.every(function (c) { return c.img && c.title; });
+  if (!ok) { console.warn("[emmaus] cards: blocks not found; leaving the original layout"); return false; }
+  var grid = EMM.h("div", { class: "emm-cards__grid" }, cards.map(function (c) {
+    var title = EMM.text(c.title);
+    var text = typeof c.text === "string" ? c.text : (c.text || []).map(EMM.text).filter(Boolean).join(" ");
+    return EMM.h("a", { class: "emm-card", href: c.href }, [
+      EMM.h("span", { class: "emm-card__media" }, [EMM.image(c.img, title)]),
+      EMM.h("span", { class: "emm-card__body" }, [
+        EMM.h("h3", { class: "emm-card__title", text: title }),
+        text ? EMM.h("span", { class: "emm-card__text", text: text }) : null,
+        EMM.h("span", { class: "emm-card__cta" }, [c.cta + " ", EMM.h("span", { "aria-hidden": "true", text: "→" })])
+      ])
+    ]);
+  }));
+  var wrap = EMM.h("div", { class: "emm-cards" }, [
+    heading ? EMM.h("h2", { class: "emm-cards__heading", text: heading }) : null,
+    grid
+  ]);
+  return EMM.replaceGrid(section, wrap);
+};
+})(); } catch (e) { console.warn("[emmaus] feature 'base' failed", e); }
+
+/* ===== feature: links ===== */
+try { (function () {
+// Broken links: the About page's "Browse The Kits" button (and anything else) pointed to /shop,
+// which does not exist. Send the kits button to the kits, and any other /shop link to the Shop page.
+EMM.ready(function () {
+  var kits = document.querySelector('.fe-block-yui_3_17_2_1_1794943218993_3617 a[href="/shop"]');
+  if (kits) kits.setAttribute("href", "/emmaus-engage");
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="/shop"]'), function (a) {
+    a.setAttribute("href", "/shop-1");
+  });
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'links' failed", e); }
+
+/* ===== feature: home-paths ===== */
+try { (function () {
+// Homepage "two paths. one purpose.": two whole-card links (photo, title, text, "Shop ..." link)
+// in place of tall photos whose titles and text were not clickable and whose links were broken.
+// Text comes from her blocks, so edits she makes in Squarespace still show up.
+EMM.ready(function () {
+  var s = EMM.section("6ad520781b1f274afeb5ffbe");
+  if (!s) return;
+  var b = function (id) { return EMM.block(s, id); };
+  EMM.cards(s, EMM.text(b("c999bc98083c3b1433bc")) || "two paths. one purpose.", [
+    { img: b("b275114d6eb251791073"), title: b("9987bacaddbcaacf7602"),
+      text: [b("c2034775406232d6a097"), b("ab6185ff31bde1693c7f")],
+      href: "/emmaus-engage", cta: "Shop activity kits" },
+    { img: b("3d8c2e19ab57811041db"), title: b("b7496461eb92f59c6426"),
+      text: [b("df197893506a880a4980"), b("cc2d4953b231d344f277")],
+      href: "/emmaus-at-home", cta: "Shop family resources" }
+  ]);
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'home-paths' failed", e); }
+
+/* ===== feature: shop-cards ===== */
+try { (function () {
+// Shop page: the same whole-card links as the homepage, with a line saying what each collection is.
+// (The descriptions are her own words from the homepage.)
+EMM.ready(function () {
+  var s = EMM.section("6b01eaef3e952c2d3d146413");
+  if (!s) return;
+  var b = function (id) { return EMM.block(s, id); };
+  EMM.cards(s, "Shop", [
+    { img: b("2e9dd64452ad507f6272"), title: b("yui_3_17_2_1_1795551215944_2183"),
+      text: "Meaningful engagement for Assisted Living and Memory Care. Activities that inspire connection and purpose.",
+      href: "/emmaus-engage", cta: "Shop activity kits" },
+    { img: b("f9362667627602bc269e"), title: b("83e82bde0813bdd560b3"),
+      text: "Practical resources and guidance for families navigating aging, dementia, and the challenges of caregiving.",
+      href: "/emmaus-at-home", cta: "Shop family resources" }
+  ]);
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'shop-cards' failed", e); }
+
+/* ===== feature: services ===== */
+try { (function () {
+// Services page: rebuild the banner picture as real text (same words), and give the second group
+// of services its proper name ("Weekly Companion" was the name of one of its services).
+EMM.ready(function () {
+  var hero = EMM.section("6ad51228786ca512845c2dd3");
+  if (hero && EMM.block(hero, "9c3687b065db6ccfbb65")) {
+    EMM.replaceGrid(hero, EMM.h("div", { class: "emm-hero" }, [
+      EMM.h("h1", { class: "emm-hero__title", text: "Support for the families who care." }),
+      EMM.h("span", { class: "emm-hero__rule", "aria-hidden": "true" }),
+      EMM.h("p", { class: "emm-hero__sub", text: "Guidance for families by video or phone, and companionship in the home." }),
+      EMM.h("div", { class: "emm-hero__intro", html: EMM.html(EMM.block(hero, "98fc42f4b06235fc945a")) })
+    ]));
+  }
+  // Prices: "$85.00" -> "$85", and terms like "every month for 3 months" on their own smaller line.
+  ["6b0605b728e10263e2aa32d5", "6b0606e4f5f06f768b312686"].forEach(function (id) {
+    var sec = EMM.section(id);
+    Array.prototype.forEach.call(sec ? sec.querySelectorAll(".product-price") : [], function (el) {
+      var m = EMM.text(el).match(/^(\$[\d,]+)(?:\.00)?(\.\d\d)?\s*(.*)$/);
+      if (!m) return;
+      el.textContent = m[1] + (m[2] || "");
+      if (m[3]) el.appendChild(EMM.h("span", { class: "emm-price-terms", text: m[3] }));
+    });
+  });
+
+  var group = EMM.section("6b0606e4f5f06f768b312686");
+  var h = group && group.querySelector(".fe-block-82c155c358ed412e4e0f h2");
+  if (h && EMM.text(h) === "Weekly Companion") h.textContent = "Companionship at Home";
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'services' failed", e); }
+
+/* ===== feature: faq ===== */
+try { (function () {
+// Services FAQ: rebuild as <details> items (question -> answer). Text comes from her blocks.
+EMM.ready(function () {
+  var s = EMM.section("6b05ea3532316b388cfeca41");
+  if (!s) return;
+  var b = function (id) { return EMM.block(s, id); };
+  var pairs = [
+    ["89b33e6de7120ee0e426", "35bc6eb2cf8ad498590b"],
+    ["b77f58d4779648e2f5a3", "8584b04eefc5dce47309"],
+    ["887bd6473567ec1116f7", "de400e84cc988ac40481"],
+    ["7fbb64f989ad0e6caaad", "bb26b1ceef97f8de7072"],
+    ["ba1691bc7c047e80a866", "ae63c07096b6bc529ead"],
+    ["4fe27284f96cbee6fadd", "4b9b4fb543b294e0ad6d"],
+    ["5f6debaf2ab2e256b78c", "8199cf2698e3aa653518"]
+  ];
+  if (!pairs.every(function (p) { return b(p[0]) && b(p[1]); })) {
+    console.warn("[emmaus] faq: blocks not found; leaving the original layout");
+    return;
+  }
+  var items = pairs.map(function (p) {
+    return EMM.h("details", { class: "emm-faq__item" }, [
+      EMM.h("summary", { text: EMM.text(b(p[0])) }),
+      EMM.h("div", { class: "emm-faq__answer", html: EMM.html(b(p[1])) })
+    ]);
+  });
+  var note = b("yui_3_17_2_1_1795549688414_9312");
+  EMM.replaceGrid(s, EMM.h("div", { class: "emm-faq" }, [
+    EMM.h("h2", { class: "emm-faq__heading", text: EMM.text(b("7ac12463e5c45e217180")) || "You have questions. That’s normal." }),
+    EMM.h("div", { class: "emm-faq__list" }, items),
+    note ? EMM.h("div", { class: "emm-faq__note", html: EMM.html(note) }) : null
+  ]));
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'faq' failed", e); }
+
+/* ===== feature: footer ===== */
+try { (function () {
+EMM.ready(function () {
+  var s = EMM.section("6ad51228786ca512845c2e2b");
+  if (!s) return;
+  var name = EMM.text(EMM.block(s, "2a848c0dcc0389f3d2e9")) || "Emmaus Connection Co";
+  var links = [
+    ["/emmaus-engage", "Activity kits"],
+    ["/emmaus-at-home", "Family resources"],
+    ["/services-store", "Services"],
+    ["/blogsinglecolumnre", "Resources"],
+    ["/about", "About"],
+    ["/contact", "Contact"]
+  ];
+  EMM.replaceGrid(s, EMM.h("div", { class: "emm-footer" }, [
+    EMM.h("div", { class: "emm-footer__brand", text: name }),
+    EMM.h("nav", { class: "emm-footer__nav", "aria-label": "Footer" },
+      links.map(function (l) { return EMM.h("a", { href: l[0], text: l[1] }); })),
+    EMM.h("p", { class: "emm-footer__legal", text: "© " + new Date().getFullYear() + " Emmaus Connection Co." })
+  ]));
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'footer' failed", e); }
+
+/* ===== feature: titles ===== */
+try { (function () {
+// Browser-tab titles: two pages were both called "Store 2", one "Services2",
+// and one blog post showed a literal "<br/>". (Fixing the page names in Squarespace too is better for Google.)
+EMM.ready(function () {
+  var fixes = { "/emmaus-at-home": "Emmaus At Home", "/services-store": "Services", "/services2": "Services" };
+  var path = window.location.pathname.replace(/\/+$/, "");
+  if (fixes[path]) document.title = fixes[path] + " — Emmaus Connection Co";
+  document.title = document.title.replace(/<br\s*\/?>/gi, "").replace(/\s+—/, " —").trim();
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'titles' failed", e); }
+
+/* ===== feature: alt-text ===== */
+try { (function () {
+// Image descriptions for screen readers: product and blog photos without one get their product or post name.
+EMM.ready(function () {
+  var label = function (items, titleSel) {
+    Array.prototype.forEach.call(document.querySelectorAll(items), function (item) {
+      var title = EMM.text(item.querySelector(titleSel));
+      var img = item.querySelector("img");
+      if (title && img && !img.getAttribute("alt")) img.setAttribute("alt", title);
+    });
+  };
+  label(".product-list-item", ".product-list-item-title");
+  label("article.blog-single-column--container, .blog-item, article", "h1, h2, .blog-title");
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'alt-text' failed", e); }
