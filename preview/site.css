@@ -120,6 +120,11 @@
 .header-nav-list > .header-nav-item:has(> a[href="/contact"]),
 .header-menu-nav-folder-content > .header-menu-nav-item:has(a[href="/contact"]) { order: 5; }
 
+/* Squarespace spaces menu items with a left margin on all but the first one in its own order;
+   after reordering, use one even gap instead. */
+.header-nav-list { column-gap: 28.8px; }
+.header-nav-list > .header-nav-item { margin-left: 0 !important; }
+
 /* ===== feature: header ===== */
 /* Slimmer header so every page starts higher (was about 136px tall on computers). */
 @media (min-width: 768px) {
