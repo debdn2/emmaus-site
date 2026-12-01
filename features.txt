@@ -4,6 +4,7 @@
 # Each name has a matching features/<name>.css and/or features/<name>.js, and a line in CHANGES.md.
 base
 nav
+nav-home
 header
 links
 home-paths
@@ -14,6 +15,7 @@ faq
 store-grid
 store-categories
 store-hover
+about-intro
 product-page
 blog-grid
 contact-layout

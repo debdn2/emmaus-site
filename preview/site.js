@@ -1,12 +1,12 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, header, links, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, form-sections, compact-forms, headings, footer, titles, alt-text, focus
+ * On:  base, nav, nav-home, header, links, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-window.EMM_BUILD = "9de874c421";
+window.EMM_BUILD = "d3e62c55f6";
 window.EMM_STOP = false;
-window.EMM_FEATURES = ["base", "nav", "header", "links", "home-paths", "home-story", "shop-cards", "services", "faq", "store-grid", "store-categories", "store-hover", "product-page", "blog-grid", "contact-layout", "form-sections", "compact-forms", "headings", "footer", "titles", "alt-text", "focus"];
+window.EMM_FEATURES = ["base", "nav", "nav-home", "header", "links", "home-paths", "home-story", "shop-cards", "services", "faq", "store-grid", "store-categories", "store-hover", "about-intro", "product-page", "blog-grid", "contact-layout", "form-sections", "compact-forms", "headings", "footer", "titles", "alt-text", "focus"];
 
 /* ===== feature: base ===== */
 if (!window.EMM_STOP) try { (function () {
@@ -160,6 +160,42 @@ EMM.cards = function (section, heading, cards) {
 };
 })(); } catch (e) { console.warn("[emmaus] feature 'base' failed", e); }
 
+/* ===== feature: nav-home ===== */
+if (!window.EMM_STOP) try { (function () {
+// Add "Home" to the desktop and phone menus by copying an existing menu item.
+EMM.ready(function () {
+  var onHome = window.location.pathname === "/" || window.location.pathname === "";
+  var add = function (list, itemSel, activeClass) {
+    if (!list || list.querySelector(':scope > * a[href="/"]')) return;
+    var first = list.querySelector(":scope > " + itemSel);
+    if (!first) return;
+    var item = first.cloneNode(true);
+    item.classList.remove(activeClass);
+    var a = item.querySelector("a");
+    if (!a) return;
+    a.setAttribute("href", "/");
+    a.removeAttribute("aria-current");
+    // Replace the label text, wherever it sits inside the link.
+    var walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null);
+    var n, done = false;
+    while ((n = walker.nextNode())) {
+      if (!n.nodeValue.trim()) continue;
+      n.nodeValue = done ? "" : n.nodeValue.replace(n.nodeValue.trim(), "Home");
+      done = true;
+    }
+    if (onHome) { item.classList.add(activeClass); a.setAttribute("aria-current", "page"); }
+    list.insertBefore(item, list.firstChild);
+  };
+  Array.prototype.forEach.call(document.querySelectorAll(".header-nav-list"), function (list) {
+    add(list, ".header-nav-item", "header-nav-item--active");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".header-menu-nav-wrapper"), function (list) {
+    add(list, ".header-menu-nav-item", "header-menu-nav-item--active");
+  });
+  document.documentElement.classList.add("emm-nav-ready");
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'nav-home' failed", e); }
+
 /* ===== feature: links ===== */
 if (!window.EMM_STOP) try { (function () {
 // Broken link: the About page's "Browse The Kits" button pointed to /shop, which did not exist.
@@ -274,6 +310,33 @@ EMM.ready(function () {
   ]));
 });
 })(); } catch (e) { console.warn("[emmaus] feature 'faq' failed", e); }
+
+/* ===== feature: about-intro ===== */
+if (!window.EMM_STOP) try { (function () {
+// About page intro rebuilt from her blocks (photo, name, role, degree, heading, story), so her edits still show.
+EMM.ready(function () {
+  var s = EMM.section("6ad51228786ca512845c2dee");
+  if (!s) return;
+  var b = function (id) { return EMM.block(s, id); };
+  var img = b("6292c88d7f2afeb8e4a9"), heading = b("a5be28a909512ee33dce"), story = b("5f7628c37d940757879d");
+  if (!img || !heading || !story) { console.warn("[emmaus] about-intro: blocks not found; leaving the original layout"); return; }
+  var name = EMM.text(b("yui_3_17_2_1_1794941995931_2702"));
+  var role = EMM.text(b("yui_3_17_2_1_1794941995931_4601"));
+  var degree = EMM.text(b("yui_3_17_2_1_1794941995931_5053"));
+  EMM.replaceGrid(s, EMM.h("div", { class: "emm-about" }, [
+    EMM.h("div", { class: "emm-about__aside" }, [
+      EMM.h("figure", { class: "emm-about__photo" }, [EMM.image(img, name || "Laura Crawford")]),
+      name ? EMM.h("p", { class: "emm-about__name", text: name }) : null,
+      role ? EMM.h("p", { class: "emm-about__role", text: role }) : null,
+      degree ? EMM.h("p", { class: "emm-about__role", text: degree }) : null
+    ]),
+    EMM.h("div", { class: "emm-about__text" }, [
+      EMM.h("h2", { class: "emm-about__heading", text: EMM.text(heading) }),
+      EMM.h("div", { class: "emm-about__story", html: EMM.html(story) })
+    ])
+  ]));
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'about-intro' failed", e); }
 
 /* ===== feature: footer ===== */
 if (!window.EMM_STOP) try { (function () {

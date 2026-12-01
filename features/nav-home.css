@@ -1,0 +1,6 @@
+/* "Home" in the menu, left of Shop (goes to the homepage, like the logo). Added by nav-home.js; the
+   desktop menu waits a moment for it so the items don't shift (shows anyway after 1.5 seconds). */
+.header-nav-list > .header-nav-item:has(> a[href="/"]),
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/"]) { order: 0 !important; }
+.header-display-desktop .header-nav-list { animation: emm-hold 1.5s step-end both; }
+html.emm-nav-ready .header-display-desktop .header-nav-list { animation: none; }

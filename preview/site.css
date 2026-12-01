@@ -1,10 +1,10 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, header, links, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, form-sections, compact-forms, headings, footer, titles, alt-text, focus
+ * On:  base, nav, nav-home, header, links, home-paths, home-story, shop-cards, services, faq, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "9de874c421"; }
+:root { --emm-build: "d3e62c55f6"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -135,6 +135,14 @@
 
 /* The phone menu's list is a plain block; make it a column so the order above applies. */
 .header-menu-nav-wrapper { display: flex; flex-direction: column; }
+
+/* ===== feature: nav-home ===== */
+/* "Home" in the menu, left of Shop (goes to the homepage, like the logo). Added by nav-home.js; the
+   desktop menu waits a moment for it so the items don't shift (shows anyway after 1.5 seconds). */
+.header-nav-list > .header-nav-item:has(> a[href="/"]),
+.header-menu-nav-wrapper > .header-menu-nav-item:has(a[href="/"]) { order: 0 !important; }
+.header-display-desktop .header-nav-list { animation: emm-hold 1.5s step-end both; }
+html.emm-nav-ready .header-display-desktop .header-nav-list { animation: none; }
 
 /* ===== feature: header ===== */
 /* Slimmer header so every page starts higher (was about 136px tall on computers). */
@@ -406,6 +414,47 @@ section[data-section-id="6b05ea3532316b388cfeca41"].emm-built .content-wrapper {
 .product-list-item .grid-image-hover { display: none !important; }
 .product-list-item:hover .grid-image-cover,
 .product-list-item:focus-within .grid-image-cover { opacity: 1 !important; }
+
+/* ===== feature: about-intro ===== */
+/* About page intro: her photo at the top of the left column, level with "Hi, I'm Laura..." (it started
+   well below the heading), with her name and credentials under it; her story on the right. On computers
+   the photo stays in view while reading. One column on phones. */
+section[data-section-id="6ad51228786ca512845c2dee"] .fluid-engine { animation: emm-hold 2.5s step-end both; }
+section[data-section-id="6ad51228786ca512845c2dee"].emm-built .content-wrapper {
+  min-height: 0 !important;
+  padding-top: clamp(40px, 5vw, 72px) !important;
+  padding-bottom: clamp(56px, 6vw, 96px) !important;
+}
+.emm-about {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 4vw;
+  color: hsl(var(--black-hsl));
+}
+.emm-about__aside { position: sticky; top: 120px; text-align: center; }
+.emm-about__photo { margin: 0 0 18px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: hsl(var(--lightAccent-hsl)); }
+.emm-about__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.emm-about__name { margin: 0 0 4px; font-family: var(--heading-font-font-family), Georgia, serif; font-size: 1.6rem; line-height: 1.2; }
+.emm-about__role { margin: 0; font-family: var(--body-font-font-family), Georgia, serif; font-size: 1.05rem; line-height: 1.5; }
+.emm-about__heading {
+  margin: 0 0 0.8em;
+  font-family: var(--heading-font-font-family), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.3vw, 2.9rem);
+  line-height: 1.15;
+}
+.emm-about__story { font-family: var(--body-font-font-family), Georgia, serif; font-size: 1.05rem; line-height: 1.7; }
+.emm-about__story p { margin: 0 0 1em; white-space: normal !important; }
+@media (max-width: 767px) {
+  .emm-about { grid-template-columns: minmax(0, 1fr); }
+  .emm-about__aside { position: static; width: 100%; max-width: 420px; margin: 0 auto; }
+}
 
 /* ===== feature: product-page ===== */
 /* Product pages: price and Add To Cart sit right under the title; the long description follows. */

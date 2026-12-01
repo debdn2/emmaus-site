@@ -6,6 +6,7 @@ put `# ` in front of that line and run `scripts/promote.sh "..."` to switch just
 ## 2026-12-01
 
 - Cleaned up the menu: removed the duplicate "Services2" page and put Shop first (Shop, Services, Resources, About, Contact) on computers and phones. [nav]
+- Added "Home" to the menu, left of Shop. [nav-home]
 - Made the header slimmer so every page starts higher. [header]
 - Fixed the About page's "Browse The Kits" button, which went to a "page not found" error. [links]
 - Turned the homepage's two paths into cards you can click anywhere on, each with a clear "Shop activity kits" or "Shop family resources" link that goes to the right store (the photos used to lead to a "page not found" error). [home-paths]
@@ -20,6 +21,7 @@ put `# ` in front of that line and run `scripts/promote.sh "..."` to switch just
 - Category pages now say which category you're in ("All / Activity Kit" instead of just "All /"), with category names capitalised. [store-categories]
 - Product photos stay put when the mouse passes over them instead of swapping to a different picture. [store-hover]
 - Resources page: every post photo is now the same size, so posts line up neatly side by side. [blog-grid]
+- About page: your photo now sits at the top beside "Hi, I'm Laura", with your name and credentials under it, and stays in view as people read your story. [about-intro]
 - On product pages, the price and Add To Cart now sit right under the title instead of below the long description. [product-page]
 - Contact page: the form now sits right under the intro, with the photo filling the space beside it, so there's no empty gap. [contact-layout]
 - Tightened the form sections at the bottom of Services and About: less empty space, a smaller heading, lined up with the form. [form-sections]
