@@ -4,7 +4,7 @@
  * On:  base, nav, header, links, home-paths, shop-cards, services, faq, store-grid, store-categories, store-hover, product-page, blog-grid, contact-layout, form-sections, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-window.EMM_BUILD = "a540205b42";
+window.EMM_BUILD = "c1f3fdeeb2";
 window.EMM_STOP = false;
 window.EMM_FEATURES = ["base", "nav", "header", "links", "home-paths", "shop-cards", "services", "faq", "store-grid", "store-categories", "store-hover", "product-page", "blog-grid", "contact-layout", "form-sections", "headings", "footer", "titles", "alt-text", "focus"];
 
@@ -271,23 +271,33 @@ EMM.ready(function () {
 
 /* ===== feature: footer ===== */
 if (!window.EMM_STOP) try { (function () {
+// Footer: name + tagline (her words from the homepage), three link columns, copyright and "Back to top".
 EMM.ready(function () {
   var s = EMM.section("6ad51228786ca512845c2e2b");
   if (!s) return;
   var name = EMM.text(EMM.block(s, "2a848c0dcc0389f3d2e9")) || "Emmaus Connection Co";
-  var links = [
-    ["/emmaus-engage", "Activity kits"],
-    ["/emmaus-at-home", "Family resources"],
-    ["/services-store", "Services"],
-    ["/blogsinglecolumnre", "Resources"],
-    ["/about", "About"],
-    ["/contact", "Contact"]
-  ];
+  var col = function (title, links) {
+    return EMM.h("div", { class: "emm-footer__col" }, [
+      EMM.h("p", { class: "emm-footer__heading", text: title }),
+      EMM.h("ul", { class: "emm-footer__list" }, links.map(function (l) {
+        return EMM.h("li", {}, [EMM.h("a", { href: l[0], text: l[1] })]);
+      }))
+    ]);
+  };
   EMM.replaceGrid(s, EMM.h("div", { class: "emm-footer" }, [
-    EMM.h("div", { class: "emm-footer__brand", text: name }),
-    EMM.h("nav", { class: "emm-footer__nav", "aria-label": "Footer" },
-      links.map(function (l) { return EMM.h("a", { href: l[0], text: l[1] }); })),
-    EMM.h("p", { class: "emm-footer__legal", text: "© " + new Date().getFullYear() + " Emmaus Connection Co." })
+    EMM.h("div", { class: "emm-footer__top" }, [
+      EMM.h("div", { class: "emm-footer__brand" }, [
+        EMM.h("p", { class: "emm-footer__name", text: name }),
+        EMM.h("p", { class: "emm-footer__tagline", text: "Thoughtful activities and compassionate resources that inspire connection at every stage of aging." })
+      ]),
+      col("Shop", [["/emmaus-engage", "Activity kits"], ["/emmaus-at-home", "Family resources"], ["/shop-1", "Shop all"]]),
+      col("Support", [["/services-store", "Services for families"], ["/contact", "Contact"]]),
+      col("Learn", [["/blogsinglecolumnre", "Resources"], ["/about", "About"]])
+    ]),
+    EMM.h("div", { class: "emm-footer__bottom" }, [
+      EMM.h("p", { class: "emm-footer__legal", text: "© " + new Date().getFullYear() + " Emmaus Connection Co. All rights reserved." }),
+      EMM.h("a", { href: "#", class: "emm-footer__totop" }, ["Back to top ", EMM.h("span", { "aria-hidden": "true", text: "↑" })])
+    ])
   ]));
 });
 })(); } catch (e) { console.warn("[emmaus] feature 'footer' failed", e); }
