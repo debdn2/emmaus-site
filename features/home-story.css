@@ -31,6 +31,9 @@ section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-yui_3_17_2_1_17923
   display: inline-flex !important;
   flex: 0 0 auto !important; /* the button is set to "stretch" in Squarespace */
   width: auto !important;
-  padding-left: 2em !important;
-  padding-right: 2em !important;
+  height: auto !important;
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+  padding: 11px 2em !important;
+  line-height: 1.2 !important;
 }

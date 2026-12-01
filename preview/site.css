@@ -4,7 +4,7 @@
  * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, blog-grid, contact-layout, form-sections, compact-forms, waves, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "bcea545c5f"; }
+:root { --emm-build: "a3023b9f4e"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -178,13 +178,20 @@ section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-7a
 section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-d35fd2b29192bb33deae {
   grid-area: 3 / 2 / 4 / 3 !important;
   z-index: 1 !important;
-  padding: 22px 16px clamp(28px, 4vw, 44px) !important;
+  padding: 18px 16px clamp(28px, 3.5vw, 40px) !important;
 }
 section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-d35fd2b29192bb33deae .sqs-block-button-element {
   flex: 0 0 auto !important;
   width: auto !important;
-  padding: 14px 36px !important;
+  height: auto !important;
+  min-height: 46px !important;
+  box-sizing: border-box !important;
+  padding: 12px 34px !important;
+  line-height: 1.2 !important;
 }
+/* No extra space under the line of text: the button sits right below it. */
+section[data-section-id="6ad51228786ca512845c2dfe"] .fluid-engine > .fe-block-7a2db7907fe8dfa1ef86 { height: auto !important; min-height: 0 !important; }
+section[data-section-id="6ad51228786ca512845c2dfe"] .fe-block-7a2db7907fe8dfa1ef86 .sqs-html-content > :last-child { margin-bottom: 0 !important; }
 
 /* ===== feature: home-paths ===== */
 /* Homepage "two paths" section: hold the original grid until the cards are built. */
@@ -225,8 +232,11 @@ section[data-section-id="6ad51228786ca512845c2e12"] .fe-block-yui_3_17_2_1_17923
   display: inline-flex !important;
   flex: 0 0 auto !important; /* the button is set to "stretch" in Squarespace */
   width: auto !important;
-  padding-left: 2em !important;
-  padding-right: 2em !important;
+  height: auto !important;
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+  padding: 11px 2em !important;
+  line-height: 1.2 !important;
 }
 
 /* ===== feature: shop-cards ===== */
