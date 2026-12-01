@@ -1,12 +1,12 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, services-nav, service-pages, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, digital-label, readable-text, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
+ * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, services-nav, service-pages, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, digital-label, clean-prices, readable-text, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-window.EMM_BUILD = "47d7a27357";
+window.EMM_BUILD = "6d2cbad660";
 window.EMM_STOP = false;
-window.EMM_FEATURES = ["base", "nav", "nav-home", "header", "links", "home-hero", "home-paths", "home-story", "shop-cards", "services", "services-nav", "service-pages", "faq", "store-head", "store-grid", "store-categories", "store-hover", "about-intro", "product-page", "digital-label", "readable-text", "blog-grid", "contact-layout", "form-sections", "compact-forms", "waves", "motion", "headings", "footer", "titles", "alt-text", "focus"];
+window.EMM_FEATURES = ["base", "nav", "nav-home", "header", "links", "home-hero", "home-paths", "home-story", "shop-cards", "services", "services-nav", "service-pages", "faq", "store-head", "store-grid", "store-categories", "store-hover", "about-intro", "product-page", "digital-label", "clean-prices", "readable-text", "blog-grid", "contact-layout", "form-sections", "compact-forms", "waves", "motion", "headings", "footer", "titles", "alt-text", "focus"];
 
 /* ===== feature: base ===== */
 if (!window.EMM_STOP) try { (function () {
@@ -435,6 +435,21 @@ EMM.ready(function () {
   price.insertAdjacentElement("afterend", EMM.h("p", { class: "emm-digital", text: "Instant PDF download · nothing ships" }));
 });
 })(); } catch (e) { console.warn("[emmaus] feature 'digital-label' failed", e); }
+
+/* ===== feature: clean-prices ===== */
+if (!window.EMM_STOP) try { (function () {
+// Prices as "$12" instead of "$12.00" in store grids and on product pages (cents kept when not zero).
+EMM.ready(function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".product-list-item-price, .view-item .product-meta .product-price"), function (el) {
+    Array.prototype.forEach.call(el.childNodes, function (n) {
+      if (n.nodeType === 3 && /\$[\d,]+\.00\b/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/(\$[\d,]+)\.00\b/g, "$1");
+    });
+    Array.prototype.forEach.call(el.querySelectorAll("*"), function (c) {
+      if (c.children.length === 0 && /\$[\d,]+\.00\b/.test(c.textContent)) c.textContent = c.textContent.replace(/(\$[\d,]+)\.00\b/g, "$1");
+    });
+  });
+});
+})(); } catch (e) { console.warn("[emmaus] feature 'clean-prices' failed", e); }
 
 /* ===== feature: waves ===== */
 if (!window.EMM_STOP) try { (function () {

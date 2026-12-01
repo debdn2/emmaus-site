@@ -1,10 +1,10 @@
 /*
  * Emmaus Connection Co. Built by scripts/build.py from features.txt; do not edit by hand.
  * Edit features/, run the build, check with ?preview, then scripts/promote.sh.
- * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, services-nav, service-pages, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, digital-label, readable-text, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
+ * On:  base, nav, nav-home, header, links, home-hero, home-paths, home-story, shop-cards, services, services-nav, service-pages, faq, store-head, store-grid, store-categories, store-hover, about-intro, product-page, digital-label, clean-prices, readable-text, blog-grid, contact-layout, form-sections, compact-forms, waves, motion, headings, footer, titles, alt-text, focus
  * Off: (none)
  */
-:root { --emm-build: "47d7a27357"; }
+:root { --emm-build: "6d2cbad660"; }
 
 /* ===== feature: base ===== */
 /* Shared pieces for the other features. Keep "base" first in features.txt. */
@@ -575,6 +575,13 @@ section[data-section-id="6ad51228786ca512845c2dee"].emm-built .content-wrapper {
 /* Product pages: price and Add To Cart sit right under the title; the long description follows. */
 .view-item.collection-type-products .product-meta > .product-description { order: 10; }
 .view-item.collection-type-products .product-meta > .product-add-to-cart { margin-bottom: 28px; }
+/* The picture lines up with the title (Squarespace centred it against long descriptions, leaving a gap
+   above it), and on computers it stays in view while people read the description. */
+.view-item.collection-type-products .product-content-wrapper { align-items: flex-start !important; }
+@media (min-width: 768px) {
+  .view-item.collection-type-products .product-gallery,
+  .view-item.collection-type-products .emm-service-photo { position: sticky; top: 110px; align-self: flex-start; }
+}
 
 /* ===== feature: digital-label ===== */
 /* Printable products: "Instant PDF download" under the price, so families know nothing ships. */
